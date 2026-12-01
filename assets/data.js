@@ -79,7 +79,11 @@ window.SITE = {
     },
     { id: "c-class", page: "c-class.html", name: "C-Class", kind: "세단", image: "assets/img/cat-c.jpg" },
     { id: "glb", page: "glb.html", name: "GLB", kind: "SUV", image: "assets/img/cat-glb.jpg" },
-    { id: "gls", main: true, page: "gls.html", name: "GLS", kind: "대형 SUV", image: "assets/img/new/gls-hero.jpg" },
+    { id: "gls", main: true, page: "gls.html", name: "GLS", kind: "대형 SUV", image: "assets/img/new/gls-hero.jpg",
+      tagline: "3열까지 편안한 플래그십 SUV",
+      trims: ["The new GLS 450 4MATIC", "The new GLS 450 4MATIC AMG Line", "GLS 580 4MATIC", "Mercedes-AMG GLS 63 4MATIC+"],
+      priceFrom: 155100000, priceStatus: "27년식",
+      fit: "6~7인 가족·의전, 3열까지 넉넉한 공간이 필요한 분" },
     { id: "eq", page: "eqs-eqe.html", name: "EQE · EQS", kind: "전기차", image: "assets/img/cat-eqs.jpg" },
     { id: "g-class", page: "g-class.html", name: "G-Class", kind: "SUV", image: "assets/img/cat-g.jpg" },
     { id: "glc-ev", ev: true, name: "GLC electric", kind: "전기 SUV", image: "assets/img/cat-glc-ev.jpg" },
@@ -88,17 +92,17 @@ window.SITE = {
   ],
 
   /* ---------- 4. 이달의 프로모션 ----------
-     출처: MBK 11월 고객 리테일 프로모션·MBM 프로모션(2026.11.02) / 10월 자료(2026.10.01)와 비교
+     출처: MBK 12월 고객 리테일 프로모션·MBM 프로모션(2026.12.01) / 11월 자료(2026.11.20)와 비교
      base=현금 기본할인, mbm=MBM 금융 특별할인, ret=재구매(Cash Retention), trade=Trade-in, conquest=타 프리미엄 브랜드 보유
      ※ 재구매(+Trade-in)와 Conquest는 둘 중 하나만 적용 → 최대값은 큰 쪽으로 자동 계산
      validTo가 지나면 자동으로 '현재 혜택'에서 내려갑니다. */
   promoMeta: {
-    month: "2026년 11월",
-    basisDate: "2026-11-20",      // 프로모션 자료 기준일
-    validFrom: "2026-11-01", validTo: "2026-11-30",   // 적용 기간: 이 기간이 지나면 혜택 카드·첫 화면 슬라이드가 자동으로 내려갑니다
-    compareLabel: "10월",         // 'O월보다 좋아진 조건' 표기용 (지난달)
-    source: "메르세데스-벤츠 코리아 11~12월 리테일 프로모션 (2026.11.20 업데이트) · 벤츠파이낸셜·벤츠모빌리티 11월 금융 프로모션",
-    compareWith: "10월 자료 (2026.10.01 기준)",
+    month: "2026년 12월",
+    basisDate: "2026-12-01",      // 프로모션 자료 기준일
+    validFrom: "2026-12-01", validTo: "2026-12-31",   // 적용 기간: 이 기간이 지나면 혜택 카드·첫 화면 슬라이드가 자동으로 내려갑니다
+    compareLabel: "11월",         // 'O월보다 좋아진 조건' 표기용 (지난달)
+    source: "메르세데스-벤츠 코리아 12월 리테일 프로모션 (2026.12.01) · 벤츠파이낸셜·벤츠모빌리티 12월 금융 프로모션",
+    compareWith: "11월 자료 (2026.11.20 기준)",
     common: "화면의 할인은 현금 할인과 금융(MBM) 이용 시 추가 할인만 더한 값입니다. 재구매·Trade-in·타 브랜드 보유·MOU 혜택은 견적 계산기에서 해당되는 것만 골라 더해 보세요. 재고·출고 시점에 따라 달라질 수 있습니다."
   },
   promotions: [
@@ -106,26 +110,26 @@ window.SITE = {
        ret/trade/conquest(재구매·Trade-in·타 브랜드)는 견적 계산기에서 고객이 선택 */
     /* ----- E-Class 27년식 ----- */
     { model:"e-class", trim:"E 200 Exclusive", my:"MY27", price:77500000, base:14, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 75%) · 일반할부 연 5.80% · 특별 리스", better:["MY27 조건 11월 신설","24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 75%) · 일반할부 연 5.80% · 특별 리스", better:[] },
     { model:"e-class", trim:"E 200 AMG Line", my:"MY27", price:81000000, base:14, mbm:3, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 75%) · 일반할부 연 5.82% · 특별 리스", better:["MY27 조건 11월 신설","24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 75%) · 일반할부 연 5.82% · 특별 리스", better:[] },
     { model:"e-class", trim:"E 300 4MATIC Exclusive", my:"MY27", price:94800000, base:10, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 · 저금리 운용리스·금융리스 (11/20부터 E 300 특별 저금리, 선수금 조건은 상담)",
-      extraText:"기본 할인 현금 10% + 벤츠 금융 이용 시 4% = 최대 14%",
-      better:["11/20 24개월 무이자·저금리 신설","현금 할인 10%로 확대"] },
+      finance:"24개월 무이자 할부 · 특별할부 연 5.23% (60개월·선수금 30%) · E 300 특별 저금리 리스 (12/31까지)",
+      extraText:"12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 10% + 벤츠 금융 4% = 최대 14%",
+      better:["전체 재고 현금 10%","특별할부 연 5.23%"] },
     { model:"e-class", trim:"E 300 4MATIC AMG Line", my:"MY27", price:100100000, base:10, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 · 저금리 운용리스·금융리스 (11/20부터 E 300 특별 저금리, 선수금 조건은 상담)",
-      extraText:"기본 할인 현금 10% + 벤츠 금융 이용 시 4% = 최대 14%",
-      better:["11/20 24개월 무이자·저금리 신설","현금 할인 10%로 확대"] },
+      finance:"24개월 무이자 할부 · 특별할부 연 5.23% (60개월·선수금 30%) · E 300 특별 저금리 리스 (12/31까지)",
+      extraText:"12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 10% + 벤츠 금융 4% = 최대 14%",
+      better:["전체 재고 현금 10%","특별할부 연 5.23%"] },
     { model:"e-class", trim:"E 450 4MATIC AMG Line", my:"MY27", price:117200000, base:10, mbm:0, ret:1, trade:1, conquest:0,
-      finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:["재구매·Trade-in 혜택 신설"] },
+      finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
     { model:"e-class", trim:"E 450 4MATIC Exclusive", my:"MY27", price:129500000, base:10, mbm:0, ret:1, trade:1, conquest:0,
-      finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:["재구매·Trade-in 혜택 신설"] },
+      finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
     /* E-Class 26년식 재고 */
     { model:"e-class", trim:"E 300 4MATIC Exclusive", my:"MY26", stock:true, price:94800000, base:10, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.33%", better:["24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.33%", better:[] },
     { model:"e-class", trim:"E 300 4MATIC AMG Line", my:"MY26", stock:true, price:99000000, base:10, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.33%", better:["24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.33%", better:[] },
     { model:"e-class", trim:"E 350 e 4MATIC Exclusive", my:"MY26", stock:true, price:100000000, base:14, mbm:0, ret:1, trade:1, conquest:0, finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
     { model:"e-class", trim:"E 450 4MATIC AMG Line", my:"MY26", stock:true, price:116000000, base:11, mbm:0, ret:1, trade:1, conquest:0, finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
     { model:"e-class", trim:"E 450 4MATIC Exclusive", my:"MY26", stock:true, price:129600000, base:11, mbm:0, ret:1, trade:1, conquest:0, finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
@@ -133,86 +137,86 @@ window.SITE = {
 
     /* ----- S-Class 27년식 (기본 현금 할인 없음 · S-Class 보유 고객 재구매 시 현금 4%(sOwner) · S 보유 고객 Trade-in 3%(sTrade, 일반 1% 대신)) ----- */
     { model:"s-class", trim:"S 350 d 4MATIC", my:"MY27", price:154000000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2,
-      finance:"일반할부 연 7.43% · 재구매 고객 운용리스 특별 조건",
+      finance:"일반할부 연 6.75% · S-Class 재구매 고객 특별할부 연 5.01%·저금리 리스·렌트 (12/31까지)",
       extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신) · 재구매+ : 보유 E-Class 이상 고객은 재구매 횟수에 따라 보증연장 최대 +2년/+7만km · 타 프리미엄 브랜드 보유 고객 보증연장 +1년/+3만km",
-      better:["S-Class 재구매 현금 4%","11/20 재구매 혜택 강화","재구매+ 프로그램 신설"] },
-    { model:"s-class", trim:"S 450 4MATIC", my:"MY27", price:162400000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 7.43% · 재구매 고객 운용리스 특별 조건", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["S-Class 재구매 현금 4%","11/20 재구매 혜택 강화","재구매+ 프로그램 신설"] },
-    { model:"s-class", trim:"S 450 4MATIC Long Exclusive", my:"MY27", price:175400000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 7.43% · 재구매 고객 운용리스 특별 조건", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["S-Class 재구매 현금 4%","11/20 재구매 혜택 강화","재구매+ 프로그램 신설"] },
-    { model:"s-class", trim:"S 450 4MATIC Long AMG Line", my:"MY27", price:195400000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 7.43% · 재구매 고객 운용리스 특별 조건", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["S-Class 재구매 현금 4%","11/20 재구매 혜택 강화","재구매+ 프로그램 신설"] },
-    { model:"s-class", trim:"S 500 4MATIC Long", my:"MY27", price:220000000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 7.43% · 재구매 고객 운용리스 특별 조건", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["S-Class 재구매 현금 4%","11/20 재구매 혜택 강화","재구매+ 프로그램 신설"] },
-    { model:"s-class", trim:"S 580 4MATIC Long", my:"MY27", price:270000000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 7.43% · 재구매 고객 운용리스 특별 조건", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["S-Class 재구매 현금 4%","11/20 재구매 혜택 강화","재구매+ 프로그램 신설"] },
+      better:["일반할부 7.43% → 6.75%"] },
+    { model:"s-class", trim:"S 450 4MATIC", my:"MY27", price:162400000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 6.75% · S-Class 재구매 고객 특별할부 연 5.01%·저금리 리스·렌트 (12/31까지)", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["일반할부 7.43% → 6.75%"] },
+    { model:"s-class", trim:"S 450 4MATIC Long Exclusive", my:"MY27", price:175400000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 6.75% · S-Class 재구매 고객 특별할부 연 5.01%·저금리 리스·렌트 (12/31까지)", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["일반할부 7.43% → 6.75%"] },
+    { model:"s-class", trim:"S 450 4MATIC Long AMG Line", my:"MY27", price:195400000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 6.75% · S-Class 재구매 고객 특별할부 연 5.01%·저금리 리스·렌트 (12/31까지)", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["일반할부 7.43% → 6.75%"] },
+    { model:"s-class", trim:"S 500 4MATIC Long", my:"MY27", price:220000000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 6.75% · S-Class 재구매 고객 특별할부 연 5.01%·저금리 리스·렌트 (12/31까지)", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["일반할부 7.43% → 6.75%"] },
+    { model:"s-class", trim:"S 580 4MATIC Long", my:"MY27", price:270000000, base:0, sOwner:4, sTrade:3, mbm:0, ret:2, trade:1, conquest:2, finance:"일반할부 연 6.75% · S-Class 재구매 고객 특별할부 연 5.01%·저금리 리스·렌트 (12/31까지)", extraText:"S-Class 보유 고객 재구매 시 현금 4% · S-Class 재구매 고객: 주유 바우처 50만원 · 재구매 저금리 할부·리스·렌트 · 운용리스/장기렌트 재구매 시 여행상품권 100만원 · S-Class 보유 고객이 기존 차량을 인증중고차로 매각하면 Trade-in +3% (일반 +1% 대신)", better:["일반할부 7.43% → 6.75%"] },
     /* ----- GLC 27년식 ----- */
     { model:"glc", trim:"GLC 300 4MATIC Coupé AVANTGARDE", my:"MY27", price:86600000, base:11, mbm:1, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.65% · 특별 리스", extraText:"기본 할인 현금 11% + 벤츠 금융 이용 시 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["기본 할인 5% → 11%","금융 할인 +1% 신설","24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.65% · 특별 리스", extraText:"12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 11% + 벤츠 금융 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["전체 재고 현금 11%"] },
     { model:"glc", trim:"GLC 300 4MATIC Coupé AMG Line", my:"MY27", price:97900000, base:11, mbm:1, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.65% · 특별 리스", extraText:"11/16 가격표부터 9,790만원 (MY27 초기 생산분 재고는 9,690만원) · 기본 할인 현금 11% + 벤츠 금융 이용 시 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["기본 할인 5% → 11%","금융 할인 +1% 신설","24개월 무이자 신설"] },
-    { model:"glc", trim:"GLC 300 4MATIC AVANTGARDE", my:"MY27", price:82500000, base:11, mbm:1, ret:1, trade:1, conquest:1, finance:"일반할부 연 6.60% (60개월·선수금 30%)", extraText:"기본 할인 현금 11% + 벤츠 금융 이용 시 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["현금 할인 11%로 확대","금융 할인 +1% 신설"] },
-    { model:"glc", trim:"GLC 300 4MATIC AMG Line", my:"MY27", price:95500000, base:11, mbm:1, ret:1, trade:1, conquest:1, finance:"일반할부 연 6.60% (60개월·선수금 30%)", extraText:"기본 할인 현금 11% + 벤츠 금융 이용 시 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["현금 할인 11%로 확대","금융 할인 +1% 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.65% · 특별 리스", extraText:"11/16 가격표부터 9,790만원 (MY27 초기 생산분 재고는 9,690만원) · 12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 11% + 벤츠 금융 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["전체 재고 현금 11%"] },
+    { model:"glc", trim:"GLC 300 4MATIC AVANTGARDE", my:"MY27", price:82500000, base:11, mbm:1, ret:1, trade:1, conquest:1, finance:"일반할부 연 6.60% (60개월·선수금 30%)", extraText:"12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 11% + 벤츠 금융 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["전체 재고 현금 11%"] },
+    { model:"glc", trim:"GLC 300 4MATIC AMG Line", my:"MY27", price:95500000, base:11, mbm:1, ret:1, trade:1, conquest:1, finance:"일반할부 연 6.60% (60개월·선수금 30%)", extraText:"12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 11% + 벤츠 금융 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["전체 재고 현금 11%"] },
     { model:"glc", trim:"GLC 300 4MATIC", my:"MY27", price:77000000, base:11, mbm:1, ret:1, trade:1, conquest:1, finance:"일반할부 (60개월·선수금 30%) · 특별 리스 상담",
-      extraText:"기본 할인 현금 11% + 벤츠 금융 이용 시 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["11/16 가격표 신규 트림 (7,700만원)"] },
+      extraText:"12월부터 위탁·전시 차량 한정 없이 전체 재고 현금 11% + 벤츠 금융 1% = 최대 12% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["전체 재고 현금 11%"] },
     /* GLC 26년식 재고 */
     { model:"glc", trim:"GLC 300 4MATIC AMG Line", my:"MY26", stock:true, price:92500000, base:12, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.28%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.28%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:[] },
     { model:"glc", trim:"GLC 300 4MATIC AVANTGARDE", my:"MY26", stock:true, price:82500000, base:7, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.39%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.39%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:[] },
     { model:"glc", trim:"GLC 300 4MATIC Coupé AMG Line", my:"MY26", stock:true, price:96900000, base:9, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.28%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["24개월 무이자 신설"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.28%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:[] },
 
     /* ----- GLE (27년식 가격 미발표 → 26년식 재고 기준) ----- */
     { model:"gle", trim:"GLE 450 4MATIC Coupé AMG Line", my:"MY26", stock:true, price:142500000, base:15, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 3.86%",
-      better:["기본 할인 12% → 15%","24·36개월 무이자 신설","할부 금리 5.23% → 3.86%"] },
-    { model:"gle", trim:"GLE 450 4MATIC", my:"MY26", stock:true, price:129000000, base:12, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 3.86%", better:["24·36개월 무이자 신설","할부 금리 5.23% → 3.86%"] },
-    { model:"gle", trim:"GLE 450 4MATIC AMG Line", my:"MY26", stock:true, price:139000000, base:12, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 3.86%", better:["24·36개월 무이자 신설","할부 금리 5.23% → 3.86%"] },
+      finance:"24개월 무이자 할부 · 특별할부 연 4.28% (60개월·선수금 30%)",
+      better:[] },
+    { model:"gle", trim:"GLE 450 4MATIC", my:"MY26", stock:true, price:129000000, base:12, mbm:5, ret:1, trade:1, conquest:1,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +4% → +5%"] },
+    { model:"gle", trim:"GLE 450 4MATIC AMG Line", my:"MY26", stock:true, price:139000000, base:12, mbm:5, ret:1, trade:1, conquest:1,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +4% → +5%"] },
     { model:"gle", trim:"GLE 450 d 4MATIC Coupé AMG Line", my:"MY26", stock:true, price:134000000, base:12, mbm:0, ret:1, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:[] },
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
     { model:"gle", trim:"GLE 300 d 4MATIC", my:"MY26", stock:true, price:119200000, base:8, mbm:0, ret:1, trade:1, conquest:1, finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
-    /* ----- 벤츠파이낸셜 11월 요약표로 추가된 무이자 모델 (26년식 재고) ----- */
+    /* ----- 벤츠파이낸셜 요약표로 추가된 무이자 모델 (26년식 재고) ----- */
     { model:"e-class", trim:"Mercedes-AMG E 53 4MATIC+", my:"MY26", stock:true, price:148400000, base:10, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.27% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.27%"] },
     { model:"glc", trim:"GLC 300 4MATIC Coupé AVANTGARDE", my:"MY26", stock:true, price:86600000, base:7, mbm:4, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.39%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:["24개월 무이자"] },
+      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.39%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:[] },
     { model:"gle", trim:"GLE 350 4MATIC", my:"MY26", stock:true, price:118000000, base:10, mbm:0, ret:1, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
     { model:"gle", trim:"Mercedes-AMG GLE 53 4MATIC+", my:"MY26", stock:true, price:166000000, base:8, mbm:0, ret:2, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.33% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.33%"] },
     { model:"gle", trim:"Mercedes-AMG GLE 53 4MATIC+ Coupé", my:"MY26", stock:true, price:170000000, base:5, mbm:0, ret:2, trade:1, conquest:1,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.33% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.33%"] },
     { model:"gle", trim:"The new GLE 450 4MATIC AMG Line", my:"MY27", price:136700000, base:5, mbm:0, ret:1, trade:1, conquest:1,
-      finance:"", link:"new-gle-gls.html", better:["즉시 출고 가능","11/20 현금 할인 5% 신설"] },
+      finance:"", link:"new-gle-gls.html", better:["즉시 출고 가능"] },
     { model:"gle", trim:"The new GLE 450 4MATIC Coupé", my:"MY27", price:140800000, base:0, mbm:0, ret:1, trade:1, conquest:1,
       finance:"", extraText:"사전계약 중 · 출고 일정은 배정 확정 시 안내", better:["사전계약 중"] },
-    /* ----- 그 외 무이자 모델 (벤츠파이낸셜 11월 요약표 · 가격은 요약표/가격표 기준) ----- */
-    { model:"c-class", trim:"C 200 AVANTGARDE", my:"MY26", stock:true, price:65100000, base:10, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.33% · 특별 리스", better:["24개월 무이자"] },
-    { model:"c-class", trim:"C 200 AMG Line", my:"MY26", stock:true, price:68300000, base:10, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.33% · 특별 리스", better:["24개월 무이자"] },
-    { model:"glb", trim:"GLB 250 4MATIC", my:"MY26", stock:true, price:72000000, base:13, mbm:4, ret:1, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.26% · 특별 리스", better:["24개월 무이자"] },
+    /* ----- 그 외 무이자 모델 (벤츠파이낸셜 요약표 · 가격은 요약표/가격표 기준) ----- */
+    { model:"c-class", trim:"C 200 AVANTGARDE", my:"MY26", stock:true, price:65100000, base:10, mbm:5, ret:1, trade:1, conquest:0,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%) · 특별 리스", better:["금융 할인 +4% → +5%"] },
+    { model:"c-class", trim:"C 200 AMG Line", my:"MY26", stock:true, price:68300000, base:10, mbm:5, ret:1, trade:1, conquest:0,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%) · 특별 리스", better:["금융 할인 +4% → +5%"] },
+    { model:"glb", trim:"GLB 250 4MATIC", my:"MY26", stock:true, price:72000000, base:13, mbm:5, ret:1, trade:1, conquest:0,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +4% → +5%"] },
     { model:"glb", trim:"Mercedes-AMG GLB 35 4MATIC", my:"MY26", stock:true, price:79500000, base:9, mbm:4, ret:2, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 4.08% · 특별 리스", better:["24개월 무이자"] },
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.16% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.16%"] },
     { model:"gls", trim:"GLS 450 4MATIC (7인승)", my:"MY27", price:155100000, base:0, mbm:0, ret:2, trade:1, conquest:0,
       finance:"", extraText:"6인승 1억 5,200만원 · 사전계약 중, 출고 일정은 배정 확정 시 안내", better:["사전계약 중"] },
     { model:"gls", trim:"GLS 450 4MATIC AMG Line (7인승)", my:"MY27", price:161200000, base:0, mbm:0, ret:2, trade:1, conquest:0,
       finance:"", extraText:"6인승 1억 5,810만원 · 즉시 출고 가능 (색상·시트 구성은 재고 확인)", better:["즉시 출고 가능"] },
     { model:"gls", trim:"GLS 450 4MATIC", my:"MY26", stock:true, price:154000000, base:8, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
     { model:"gls", trim:"GLS 580 4MATIC", my:"MY26", stock:true, price:193400000, base:9, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.26% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
     { model:"gls", trim:"Mercedes-AMG GLS 63 4MATIC+", my:"MY26", stock:true, price:210000000, base:1, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.47% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.54% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.54%"] },
     { model:"eq", trim:"EQS 400", my:"MY27", price:null, image:"assets/img/cat-eqs.jpg", base:0, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.19% · 특별 리스", better:["24·36개월 무이자"] },
-    { model:"eq", trim:"EQS 450 4MATIC SUV", my:"MY26", stock:true, price:166000000, image:"assets/img/cat-eqs-suv.jpg", base:10, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.19% · 특별 리스", better:["24·36개월 무이자"] },
-    { model:"eq", trim:"EQS 580 4MATIC SUV", my:"MY26", stock:true, price:192000000, image:"assets/img/cat-eqs-suv.jpg", base:10, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.19% · 특별 리스", better:["24·36개월 무이자"] },
-    { model:"eq", trim:"EQE 350+", my:"MY26", stock:true, price:110000000, image:"assets/img/cat-eqe.jpg", base:10, mbm:0, ret:1, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.19% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"할부·리스 조건은 상담 시 안내", better:[] },
+    { model:"eq", trim:"EQS 450 4MATIC SUV", my:"MY26", stock:true, price:166000000, image:"assets/img/cat-eqs-suv.jpg", base:10, mbm:1, ret:2, trade:1, conquest:0,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +1% 신설"] },
+    { model:"eq", trim:"EQS 580 4MATIC SUV", my:"MY26", stock:true, price:192000000, image:"assets/img/cat-eqs-suv.jpg", base:10, mbm:1, ret:2, trade:1, conquest:0,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +1% 신설"] },
+    { model:"eq", trim:"EQE 350+", my:"MY26", stock:true, price:110000000, image:"assets/img/cat-eqe.jpg", base:10, mbm:1, ret:1, trade:1, conquest:0,
+      finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +1% 신설"] },
     { model:"g-class", trim:"Mercedes-AMG G 63", my:"MY26", stock:true, price:262600000, image:"assets/img/cat-g63.jpg", base:0, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36개월 무이자 할부 (선수금 65%) · 일반할부 연 4.50% · 특별 리스", better:["24·36개월 무이자"] },
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.57% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.57%"] },
   ],
 
   /* ---------- 4-1. MOU · 제휴(Affinity) 혜택 ----------
@@ -233,40 +237,39 @@ window.SITE = {
     ]
   },
 
-  /* ---------- 전기차 사전계약 (카탈로그 2026.10 · 11월 프로모션 기준) ---------- */
+  /* ---------- 전기차 사전계약 (카탈로그 2026.10 · 12월 프로모션 기준) ---------- */
   /* offer(이달 혜택 문구)는 프로모션 적용 기간(promoMeta)이 지나면 자동으로 숨겨집니다. 다른 기간이면 offerValidFrom/offerValidTo를 추가 */
   ev: [
     { id:"glc-ev", name:"The all-new electric GLC", tag:"판매 시작 · 구리전시장 실차 입고", cta:"구매 상담 신청", prefix:"GLC 전기차", link:"news-glc-electric.html", linkText:"입고 실차 사진", image:"assets/img/cat-glc-ev.jpg", image2:"assets/img/cat-glc-ev-city.jpg",
       trims:["GLC 300 4MATIC electric AMG Line (Launch Edition)", "GLC 300 4MATIC electric AMG Line+ (Launch Edition)"],
       specs:[["가격 (11/16 가격표)","AMG Line 9,000만원 · AMG Line+ 9,480만원 (Launch Edition)"],["1회 충전 주행거리","448km (복합, GLC 300 4MATIC electric)"],["모터 최고출력","310kW (GLC 300 4MATIC electric)"],["구동","사륜구동 4MATIC"],["급속 충전","800V · 최대 320kW (GLC 400: 330kW), 10→80% 약 22분"]],
-      offer:"11월: 기존 벤츠 재구매 +1%, Trade-in +1%", lead:"GLC의 공간과 실용성을 그대로, 완전 전동화로 새로 나온 중형 전기 SUV" },
+      offer:"12월: 기존 벤츠 재구매 +1%, Trade-in +1%", lead:"GLC의 공간과 실용성을 그대로, 완전 전동화로 새로 나온 중형 전기 SUV" },
     { id:"glb-ev", name:"The all-new electric GLB", tag:"사전계약 상담 중", image:"assets/img/cat-glb-ev.jpg", image2:"assets/img/cat-glb-ev-front.jpg",
       trims:["GLB 200 electric", "GLB 250+ electric"],
       specs:[["가격 (11/16 가격표)","GLB 250+ electric 6,990만원"],["급속 충전","800V · 최대 320kW, 10→80% 약 22분"],["트림","GLB 200 electric · GLB 250+ electric"],["주행거리·제원","트림별 인증 제원 상담 시 안내"]],
-      offer:"11월: GLB 250+ electric 현금 100만원 할인, 재구매 +1%, Trade-in +1% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", lead:"각진 SUV 디자인과 넉넉한 실내, 가족용 전기 SUV" },
+      offer:"12월: GLB 250+ electric 현금 100만원 할인, 재구매 +1%, Trade-in +1% · 12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", lead:"각진 SUV 디자인과 넉넉한 실내, 가족용 전기 SUV" },
     { id:"cla-ev", name:"The all-new electric CLA", tag:"사전계약 상담 중", image:"assets/img/cat-cla-ev.jpg", image2:"assets/img/cat-cla-ev-side.jpg",
       trims:["CLA 200 electric Essential", "CLA 200 electric Advanced", "CLA 200 electric AMG Line", "CLA 250+ electric", "CLA 250+ electric AMG Line"],
       specs:[["가격 (11/16 가격표)","CLA 200 electric 5,290만~5,890만원 · CLA 250+ electric 6,370만~6,770만원"],["1회 충전 주행거리","474km (복합, CLA 250+ electric)"],["모터 최고출력","200kW (CLA 250+ electric)"],["구동","후륜구동"],["급속 충전","800V · 최대 320kW, 10→80% 약 22분"]],
-      offer:"11월: CLA 200·CLA 250+ electric 현금 100만원 할인, 재구매 +1%, Trade-in +1%", lead:"벤츠 전기 세단의 새 기준, 쿠페형 실루엣의 엔트리 전기 세단" }
+      offer:"12월: CLA 200·CLA 250+ electric 현금 100만원 할인, 재구매 +1%, Trade-in +1%", lead:"벤츠 전기 세단의 새 기준, 쿠페형 실루엣의 엔트리 전기 세단" }
   ],
 
   /* 10월 대비 좋아진 점 (홈 요약) */
   improvements: [
-    { model:"gle", text:"GLE 450 AMG Line Coupé(MY26) 기본 할인 12% → 15%" },
-    { model:"gle", text:"GLE 450 SUV·Coupé 24·36개월 무이자 신설, 일반할부 금리 5.23% → 3.86%" },
-    { model:"gle", text:"무이자 대상 확대: GLE 350·GLE 450 d 쿠페·AMG GLE 53, AMG E 53, GLS, EQE·EQS, AMG G 63 (24·36개월), C-Class·GLB (24개월)" },
-    { model:"glc", text:"GLC 300 Coupé(MY27) 기본 할인 5% → 11%, 금융 특별할인 +1%·24개월 무이자 신설" },
-    { model:"e-class", text:"E 200(MY27) 조건 신설·24개월 무이자 · E 300(MY26) 24개월 무이자 신설" },
-    { model:"s-class", text:"신형 S-Class(MY27) 재구매+ 프로그램·타 브랜드 고객 보증연장 신설" },
-    { model:"e-class", text:"(11/20 추가) E 300 4MATIC(MY27) 현금 10% + 금융 4% = 최대 14%, 24개월 무이자·저금리 리스 신설" },
-    { model:"glc", text:"(11/20 추가) GLC·GLC 쿠페(MY27) 현금 11% + 금융 1% = 최대 12% · 출고 고객 2027년 GLC 전기차 우선 배정권" },
-    { model:"gle", text:"(11/20 추가) The new GLE 450 4MATIC AMG Line(MY27) 현금 할인 5% 신설" },
-    { model:"s-class", text:"(11/20 추가) 신형 S-Class(MY27) S-Class 재구매 현금 4% · Trade-in +3% · 타 브랜드 보유 +2% · 재구매 고객 주유 바우처 50만원·재구매 저금리 금융" }
+    { model:"e-class", text:"E 300 4MATIC(MY27) 현금 10% 할인이 위탁·전시 차량에서 전체 재고로 확대 · 특별할부 연 5.23%" },
+    { model:"glc", text:"GLC·GLC 쿠페(MY27) 현금 11% 할인이 위탁·전시 차량에서 전체 재고로 확대" },
+    { model:"c-class", text:"C 200(MY26) 벤츠 금융 이용 시 추가 할인 +4% → +5%" },
+    { model:"glb", text:"GLB 250(MY26) 벤츠 금융 이용 시 추가 할인 +4% → +5% · AMG GLB 35 48개월 무이자" },
+    { model:"gle", text:"GLE 450 SUV(MY26) 벤츠 금융 이용 시 추가 할인 +4% → +5% · AMG GLE 53 48개월 무이자·연 3.33%" },
+    { model:"eq", text:"EQE·EQS SUV(MY26) 벤츠 금융 이용 시 추가 할인 +1% 신설" },
+    { model:"s-class", text:"신형 S-Class(MY27) 일반할부 7.43% → 6.75%, S-Class 재구매 고객 특별할부 연 5.01%" },
+    { model:"e-class", text:"AMG E 53·GLS 63·G 63 무이자 할부 48개월까지 확대, 특별할부 연 3%대" }
   ],
+
 
   /* 사은품(골든타임) — 재고 소진 시 대체 가능 */
   goldenTime: {
-    validFrom:"2026-11-01", validTo:"2026-11-30",
+    validFrom:"2026-12-01", validTo:"2026-12-31",
     text:"같은 달 안에 계약금 입금부터 잔금 납입까지 7일 이내로 진행하면 차량 유형별 사은품 1개 선택 (골프백·여행용 백·캠핑 용품 등, 재고 소진 시 대체품)"
   },
 
@@ -282,27 +285,26 @@ window.SITE = {
 
   /* ---------- 4-3. 신차·사전계약 소식 ---------- */
   news: [
-    { tag:"신형 출시 · 즉시 출고", title:"The new GLE · The new GLS", text:"신형 GLE 450 4MATIC AMG Line과 GLS 450 4MATIC AMG Line은 바로 출고할 수 있습니다. GLE 450 AMG Line은 11월 현금 5% 할인, GLE 쿠페와 GLS 450(기본형)은 사전계약 중입니다.", model:"gle", image:"assets/img/new/gle-hero.jpg", link:"new-gle-gls.html", linkText:"신형 GLE·GLS 보기", validFrom:"2026-11-23" },
-    { tag:"11/20 조건 업데이트", title:"GLC 사면 2027년 GLC 전기차 우선 배정", text:"12월 31일까지 GLC·GLC 쿠페(26·27년식) 또는 GLB 250+ electric을 출고하시면, 2027년에 원하시는 시기에 GLC 전기차를 우선 배정받을 수 있습니다. GLC 27년식은 이달 최대 12% 할인입니다.", model:"glc", validFrom:"2026-11-20", validTo:"2026-12-31" },
+    { tag:"신형 출시 · 즉시 출고", title:"The new GLE · The new GLS", text:"신형 GLE 450 4MATIC AMG Line과 GLS 450 4MATIC AMG Line은 바로 출고할 수 있습니다. GLE 450 AMG Line은 12월 현금 5% 할인, GLE 쿠페와 GLS 450(기본형)은 사전계약 중입니다.", model:"gle", image:"assets/img/new/gle-hero.jpg", link:"new-gle-gls.html", linkText:"신형 GLE·GLS 보기", validFrom:"2026-11-23" },
+    { tag:"12월 계속", title:"GLC 사면 2027년 GLC 전기차 우선 배정", text:"12월 31일까지 GLC·GLC 쿠페(26·27년식) 또는 GLB 250+ electric을 출고하시면, 2027년에 원하시는 시기에 GLC 전기차를 우선 배정받을 수 있습니다. GLC 27년식은 이달 최대 12% 할인입니다.", model:"glc", validFrom:"2026-11-20", validTo:"2026-12-31" },
     { tag:"판매 시작", title:"GLC 전기차 · 구리전시장 실차 입고", text:"The all-new electric GLC(GLC 300 4MATIC electric)가 출고 차량으로 구리전시장에 들어왔습니다. 이제 판매가 시작됐습니다. 실차 사진과 주행거리·충전 정보를 확인해 보세요.", model:"glc-ev", image:"assets/img/news/glc-ev-side.jpg", link:"news-glc-electric.html", linkText:"실차 사진 보기", validFrom:"2026-11-19" },
     /* link가 있으면 '상담 받기' 대신 해당 페이지로 연결. 전시 종료 시 validTo를 종료일로 바꾸면 자동으로 내려갑니다 */
-    { tag:"잠실 롯데몰 전시 중", title:"E 200 Exclusive 27년식 · 젠틀몬스터 앞", text:"잠실 롯데몰 젠틀몬스터 매장 앞에 E 200 Exclusive 27년식이 전시되어 있습니다. 11월 최대 18% 할인(현금 14% + 벤츠 금융 4%), 현장 QR로 상담신청하시면 벤츠 머그컵과 수제 쿠키를 드립니다.", model:"e-class", image:"assets/img/event/jamsil-front.jpg", link:"event-jamsil.html", linkText:"전시·이벤트 보기", validFrom:"2026-11-18" },
+    { tag:"잠실 롯데몰 전시 중", title:"E 200 Exclusive 27년식 · 젠틀몬스터 앞", text:"잠실 롯데몰 젠틀몬스터 매장 앞에 E 200 Exclusive 27년식이 전시되어 있습니다. 12월 최대 18% 할인(현금 14% + 벤츠 금융 4%), 현장 QR로 상담신청하시면 벤츠 머그컵과 수제 쿠키를 드립니다.", model:"e-class", image:"assets/img/event/jamsil-front.jpg", link:"event-jamsil.html", linkText:"전시·이벤트 보기", validFrom:"2026-11-18" },
     { tag:"사전계약 재구매 혜택", title:"The New S-Class (MY27)", text:"기존 E-Class 이상 보유 고객은 재구매 횟수에 따라 보증연장이 최대 +2년/+7만km까지 늘어납니다. 타 프리미엄 브랜드 보유 고객도 보증연장 +1년/+3만km.", model:"s-class", image:"assets/img/cat-s-news.jpg" },
-    { tag:"MY27 상담 시작", title:"The new GLE (MY27)", text:"GLE 450 4MATIC AMG Line·Coupé MY27이 11월 조건표에 새로 올라왔습니다. 가격·출고 일정과 MY26 재고 조건을 나란히 비교해 드립니다.", model:"gle" },
-    { tag:"11월 신설", title:"Electric CLA · GLB 250+ electric", text:"전기 CLA(CLA 200·CLA 250+)와 GLB 250+ electric에 11월부터 100만원 현금 할인이 생겼습니다. 보조금은 지역·시점에 따라 달라 함께 확인해 드립니다.", model:"other" },
+    { tag:"12월 계속", title:"Electric CLA · GLB 250+ electric", text:"전기 CLA(CLA 200·CLA 250+)와 GLB 250+ electric의 100만원 현금 할인이 12월에도 이어집니다. 보조금은 지역·시점에 따라 달라 함께 확인해 드립니다.", model:"other" },
     { tag:"E 200 연식 변경", title:"E 200은 MY27로", text:"E 200 MY26 판매가 끝나 MY27로 진행합니다. MY27 E 200도 24개월 무이자 대상이며 금융 이용 시 Exclusive +4%, AMG Line +3%가 더해집니다.", model:"e-class" }
   ],
 
   /* ---------- 4-4. 이달의 구매전략 (직접 작성) ---------- */
   report: {
-    month: "2026년 11월",
-    title: "11월, 이렇게 사면 유리합니다",
+    month: "2026년 12월",
+    title: "12월, 이렇게 사면 유리합니다",
     points: [
-      { h:"SUV를 본다면 GLE 쿠페부터 비교", p:"GLE 450은 SUV 12%, 쿠페 15%로 쿠페 기본 할인이 더 큽니다. 둘 다 24·36개월 무이자(선수금 65%) 또는 연 3.86% 할부(60개월·선수금 30%)를 고를 수 있어, 10월보다 금융 조건이 확실히 좋아졌습니다." },
-      { h:"E 200은 금융 이용 여부가 관건", p:"27년식 E 200은 현금 14%에 금융 이용 시 Exclusive +4%, AMG Line +3%입니다. 24개월 무이자는 선수금 75% 조건이라, 선수금이 부담되면 연 5.8%대 할부나 특별 리스와 총비용으로 비교해야 합니다." },
-      { h:"GLC 쿠페 MY27은 지금이 상향 시점", p:"MY27 GLC 300 쿠페 기본 할인이 5%에서 7%로 올랐고, 금융 특별할인 +1%와 24개월 무이자가 새로 붙었습니다." },
-      { h:"기존 벤츠·타 브랜드 보유 여부 먼저 확인", p:"벤츠 재구매 +1%, 인증중고차 매각(Trade-in) +1%, BMW·아우디·제네시스 등 보유 시 GLC·GLE +1%. 둘 중 유리한 쪽으로 적용합니다." },
-      { h:"회사 MOU와 계약 속도", p:"MOU 제휴사 임직원이면 +2%가 더해질 수 있고, 같은 달 안에 계약금부터 잔금까지 7일 안에 마치면 사은품(골든타임)도 받을 수 있습니다." }
+      { h:"E 300·GLC 27년식은 전체 재고로 할인 확대", p:"11월에는 위탁·전시 차량에만 주던 할인이 12월에는 전체 재고로 넓어졌습니다. E 300 4MATIC은 현금 10% + 금융 4% = 14%에 24개월 무이자·특별할부 연 5.23%, GLC는 현금 11% + 금융 1% = 12%입니다." },
+      { h:"GLE는 쿠페 재고가 가장 유리", p:"26년식 GLE 450 쿠페는 현금 15% + 금융 4% = 19%에 24개월 무이자(연 4.28% 할부도 가능)입니다. GLE 450 SUV는 금융 할인이 +5%로 올랐지만 무이자는 끝나 일반할부 연 6.60%입니다." },
+      { h:"AMG는 48개월 무이자", p:"AMG E 53·GLE 53·GLS 63·G 63·GLB 35는 24·36·48개월 무이자를 고를 수 있고, 일반 특별할부도 연 3%대입니다." },
+      { h:"신형 S-Class는 재구매 고객 중심", p:"신형 S-Class 일반할부는 연 6.75%로 내려갔고, 기존 S-Class 보유 고객은 현금 4% + 특별할부 연 5.01%·주유 바우처 50만원까지 받을 수 있습니다." },
+      { h:"기존 벤츠·MOU·계약 속도도 확인", p:"벤츠 재구매 +1~2%, Trade-in +1%, 타 브랜드 보유 시 GLC·GLE +1%, MOU 제휴사 +2%. 같은 달 안에 계약금부터 잔금까지 7일 안에 마치면 골든타임 사은품도 받을 수 있습니다." }
     ]
   },
 

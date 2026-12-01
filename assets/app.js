@@ -585,7 +585,7 @@
     }));
   }
 
-  /* ---------- 'O월' 표기 자동 변경: <span data-promo-m>11월</span> → 현재 혜택 월 (기간이 지나면 '이달') ---------- */
+  /* ---------- 'O월' 표기 자동 변경: <span data-promo-m>12월</span> → 현재 혜택 월 (기간이 지나면 '이달') ---------- */
   function applyMonth() {
     $$("[data-promo-m]").forEach((e) => (e.textContent = ML()));
     $$("[data-promo-compare]").forEach((e) => (e.textContent = S.promoMeta.compareLabel || "지난달"));

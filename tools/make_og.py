@@ -8,7 +8,7 @@ ITEMS = {  # 파일명: (사진, 큰 제목, 작은 설명)
   "e-class": ("assets/img/cat-e-pair.jpg", "E-Class", "E 200 · E 300 · E 450 가격과 이달 혜택"),
   "s-class": ("assets/img/gallery/g-s-1.jpg", "S-Class", "S 350 d부터 S 580 Long까지"),
   "glc": ("assets/img/gallery/g-glc-1.jpg", "GLC", "SUV · Coupé 가격과 무이자 할부"),
-  "gle": ("assets/img/new/gle-front.jpg", "The new GLE", "GLE 450 AMG Line 즉시 출고 · 11월 5%"),
+  "gle": ("assets/img/new/gle-front.jpg", "The new GLE", "GLE 450 AMG Line 즉시 출고 · 12월 5%"),
   "new-gle-gls": ("assets/img/new/gle-hero.jpg", "The new GLE · GLS", "AMG Line 즉시 출고 · 사전계약 상담"),
   "c-class": ("assets/img/gallery/g-c-1.jpg", "C-Class", "C 200 가격과 무이자 할부"),
   "glb": ("assets/img/gallery/g-glb-2.jpg", "GLB", "GLB 250 · AMG GLB 35"),
