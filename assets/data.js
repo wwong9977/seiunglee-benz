@@ -388,12 +388,12 @@ window.SITE = {
       link:"story-175125600.html",
       title:"메르세데스-벤츠 E200 AMG Line 최대할인으로 출고 후기",
       thumb:"assets/img/stories/st-175125600-1.jpg", excerpt:"오늘 소개해 드릴 차량은 메르세데스-벤츠 E200 AMG Line입니다.…" },
-    { model:"gle", car:"GLE 450 d 4MATIC", color:"블랙", region:"구리전시장 출고 준비", tag:"출고 준비 완료",
+    { model:"gle", car:"GLE 350", color:"블랙", region:"구리전시장 출고 준비", tag:"출고 준비 완료",
       worry:"", reason:"블랙 외장·블랙 실내 조합의 프리미엄 SUV", process:"인도 전 외관·실내 점검과 출고 준비",
       photo:"assets/img/rv-gle450d.jpg", date:"2026-10-12",
       link:"story-175066766.html",
-      title:"벤츠 GLE 450 4MATIC 출고 준비 완료 | 블랙 컬러의 품격 있는 프리미엄 SUV",
-      thumb:"assets/img/stories/st-175066766-1.jpg", excerpt:"Mercedes-Benz GLE 450d 4MATIC | Black…" }
+      title:"벤츠 GLE 350 출고 준비 완료 | 블랙 컬러의 품격 있는 프리미엄 SUV",
+      thumb:"assets/img/stories/st-175066766-1.jpg", excerpt:"Mercedes-Benz GLE 350 | Black…" }
   ],
   /* E-Class 상세 페이지 실제 사진 (구리전시장 출고·출고 준비 차량) */
   eclassGallery: [
