@@ -324,6 +324,14 @@ window.SITE = {
      여기 한 곳만 고치면 홈·출고 이야기 목록·광고 상담 페이지·모델별 후기에 함께 반영됩니다.
      새 후기 추가: 맨 위에 한 덩어리를 복사해 넣고, 상세 글(story-번호.html)과 사진은 별도로 올립니다. */
   reviews: [
+    { model:"e-class", car:"E 200 AMG Line", color:"블랙 · 브라운 시트", region:"구리전시장 출고", tag:"블랙 · 브라운 시트",
+      worry:"블랙 외장에 어울리는 실내 색상 고르기",
+      reason:"단정한 블랙 외장과 따뜻한 브라운 가죽 실내 조합, AMG Line 디자인",
+      process:"원하는 색상 조합으로 재고 확인 → 조건 비교 → 구리전시장 출고",
+      photo:"assets/img/stories/st-e200amg-black-1.jpg", date:"2026-12-04",
+      link:"story-e200amg-black-brown.html",
+      title:"E 200 AMG Line 블랙 · 브라운 시트 | 구리전시장 출고 이야기",
+      thumb:"assets/img/stories/st-e200amg-black-1.jpg", excerpt:"깊은 블랙 외장에 브라운 가죽 실내를 고르신 E 200 AMG Line. 겉은 단정하고 문을 열면 따뜻한 분위기가 살아나는 조합입니다.…" },
     { model:"e-class", car:"E 200 AMG Line (27년식)", color:"화이트 · 베이지 시트", region:"구리전시장 출고", tag:"27년식 · 24개월 무이자 (선수금 75%)",
       worry:"26년식으로 알아보던 중, 원하는 화이트·베이지 조합 찾기",
       reason:"원하던 색상 조합과 AMG Line의 스포티한 디자인",
