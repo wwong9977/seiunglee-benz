@@ -98,10 +98,10 @@ window.SITE = {
      validTo가 지나면 자동으로 '현재 혜택'에서 내려갑니다. */
   promoMeta: {
     month: "2026년 12월",
-    basisDate: "2026-12-01",      // 프로모션 자료 기준일
+    basisDate: "2026-12-05",      // 프로모션 자료 기준일
     validFrom: "2026-12-01", validTo: "2026-12-31",   // 적용 기간: 이 기간이 지나면 혜택 카드·첫 화면 슬라이드가 자동으로 내려갑니다
     compareLabel: "11월",         // 'O월보다 좋아진 조건' 표기용 (지난달)
-    source: "메르세데스-벤츠 코리아 12월 리테일 프로모션 (2026.12.01) · 벤츠파이낸셜·벤츠모빌리티 12월 금융 프로모션",
+    source: "메르세데스-벤츠 코리아 12월 리테일 프로모션 (2026.12.05 추가 업데이트) · 벤츠파이낸셜·벤츠모빌리티 12월 금융 프로모션",
     compareWith: "11월 자료 (2026.11.20 기준)",
     common: "화면의 할인은 현금 할인과 금융(MBM) 이용 시 추가 할인만 더한 값입니다. 재구매·Trade-in·타 브랜드 보유·MOU 혜택은 견적 계산기에서 해당되는 것만 골라 더해 보세요. 재고·출고 시점에 따라 달라질 수 있습니다."
   },
@@ -170,20 +170,20 @@ window.SITE = {
       finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +4% → +5%"] },
     { model:"gle", trim:"GLE 450 4MATIC AMG Line", my:"MY26", stock:true, price:139000000, base:12, mbm:5, ret:1, trade:1, conquest:1,
       finance:"일반할부 연 6.60% (60개월·선수금 30%)", better:["금융 할인 +4% → +5%"] },
-    { model:"gle", trim:"GLE 450 d 4MATIC Coupé AMG Line", my:"MY26", stock:true, price:134000000, base:12, mbm:0, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
+    { model:"gle", trim:"GLE 450 d 4MATIC Coupé AMG Line", my:"MY26", stock:true, price:134000000, base:19, mbm:0, ret:1, trade:1, conquest:1,
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:["12/5 현금 할인 12% → 19%"] },
     { model:"gle", trim:"GLE 300 d 4MATIC", my:"MY26", stock:true, price:119200000, base:8, mbm:0, ret:1, trade:1, conquest:1, finance:"일반할부 연 7.43% (60개월·선수금 30%)", better:[] },
     /* ----- 벤츠파이낸셜 요약표로 추가된 무이자 모델 (26년식 재고) ----- */
     { model:"e-class", trim:"Mercedes-AMG E 53 4MATIC+", my:"MY26", stock:true, price:148400000, base:10, mbm:0, ret:2, trade:1, conquest:0,
       finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.27% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.27%"] },
     { model:"glc", trim:"GLC 300 4MATIC Coupé AVANTGARDE", my:"MY26", stock:true, price:86600000, base:7, mbm:4, ret:1, trade:1, conquest:1,
       finance:"24개월 무이자 할부 (선수금 65%) · 일반할부 연 5.39%", extraText:"12/31까지 출고 시 2027년 GLC 전기차 우선 배정권", better:[] },
-    { model:"gle", trim:"GLE 350 4MATIC", my:"MY26", stock:true, price:118000000, base:10, mbm:0, ret:1, trade:1, conquest:1,
-      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
-    { model:"gle", trim:"Mercedes-AMG GLE 53 4MATIC+", my:"MY26", stock:true, price:166000000, base:8, mbm:0, ret:2, trade:1, conquest:1,
-      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.33% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.33%"] },
-    { model:"gle", trim:"Mercedes-AMG GLE 53 4MATIC+ Coupé", my:"MY26", stock:true, price:170000000, base:5, mbm:0, ret:2, trade:1, conquest:1,
-      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.33% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.33%"] },
+    { model:"gle", trim:"GLE 350 4MATIC", my:"MY26", stock:true, price:118000000, base:14, mbm:0, ret:1, trade:1, conquest:1,
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:["12/5 현금 할인 10% → 14%"] },
+    { model:"gle", trim:"Mercedes-AMG GLE 53 4MATIC+", my:"MY26", stock:true, price:166000000, base:14, mbm:0, ret:2, trade:1, conquest:1,
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.33% · 특별 리스", better:["12/5 현금 할인 8% → 14%","48개월 무이자 확대","할부 금리 3.33%"] },
+    { model:"gle", trim:"Mercedes-AMG GLE 53 4MATIC+ Coupé", my:"MY26", stock:true, price:170000000, base:14, mbm:0, ret:2, trade:1, conquest:1,
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.33% · 특별 리스", better:["12/5 현금 할인 5% → 14%","48개월 무이자 확대","할부 금리 3.33%"] },
     { model:"gle", trim:"The new GLE 450 4MATIC AMG Line", my:"MY27", price:136700000, base:5, mbm:0, ret:1, trade:1, conquest:1,
       finance:"", link:"new-gle-gls.html", better:["즉시 출고 가능"] },
     { model:"gle", trim:"The new GLE 450 4MATIC Coupé", my:"MY27", price:140800000, base:0, mbm:0, ret:1, trade:1, conquest:1,
@@ -201,12 +201,12 @@ window.SITE = {
       finance:"", extraText:"6인승 1억 5,200만원 · 사전계약 중, 출고 일정은 배정 확정 시 안내", better:["사전계약 중"] },
     { model:"gls", trim:"GLS 450 4MATIC AMG Line (7인승)", my:"MY27", price:161200000, base:0, mbm:0, ret:2, trade:1, conquest:0,
       finance:"", extraText:"6인승 1억 5,810만원 · 즉시 출고 가능 (색상·시트 구성은 재고 확인)", better:["즉시 출고 가능"] },
-    { model:"gls", trim:"GLS 450 4MATIC", my:"MY26", stock:true, price:154000000, base:8, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
-    { model:"gls", trim:"GLS 580 4MATIC", my:"MY26", stock:true, price:193400000, base:9, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:[] },
-    { model:"gls", trim:"Mercedes-AMG GLS 63 4MATIC+", my:"MY26", stock:true, price:210000000, base:1, mbm:0, ret:2, trade:1, conquest:0,
-      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.54% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.54%"] },
+    { model:"gls", trim:"GLS 450 4MATIC", my:"MY26", stock:true, price:154000000, base:12, mbm:0, ret:2, trade:1, conquest:0,
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:["12/5 현금 할인 8% → 12%"] },
+    { model:"gls", trim:"GLS 580 4MATIC", my:"MY26", stock:true, price:193400000, base:13, mbm:0, ret:2, trade:1, conquest:0,
+      finance:"24개월 무이자 할부 · 특별할부 연 4.52% · 특별 리스", better:["12/5 현금 할인 9% → 13%"] },
+    { model:"gls", trim:"Mercedes-AMG GLS 63 4MATIC+", my:"MY26", stock:true, price:210000000, base:5, mbm:0, ret:2, trade:1, conquest:0,
+      finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.54% · 특별 리스", better:["12/5 현금 할인 1% → 5%","48개월 무이자 확대","할부 금리 3.54%"] },
     { model:"eq", trim:"EQS 400", my:"MY27", price:null, image:"assets/img/cat-eqs.jpg", base:0, mbm:0, ret:2, trade:1, conquest:0,
       finance:"할부·리스 조건은 상담 시 안내", better:[] },
     { model:"eq", trim:"EQS 450 4MATIC SUV", my:"MY26", stock:true, price:166000000, image:"assets/img/cat-eqs-suv.jpg", base:10, mbm:1, ret:2, trade:1, conquest:0,
@@ -256,6 +256,9 @@ window.SITE = {
 
   /* 10월 대비 좋아진 점 (홈 요약) */
   improvements: [
+    { model:"gle", text:"(12/5 추가) GLE 재고(MY26) 현금 할인 상향: GLE 450 d 쿠페 12% → 19%, GLE 350 10% → 14%, AMG GLE 53 8% → 14%, AMG GLE 53 쿠페 5% → 14%" },
+    { model:"gls", text:"(12/5 추가) GLS 재고(MY26) 현금 할인 상향: GLS 450 8% → 12%, GLS 580 9% → 13%, AMG GLS 63 1% → 5%" },
+    { model:"e-class", text:"(12/5 신설) 8월 1일 이전 입고된 장기 위탁·전시 차량은 추가 현금 할인 (위탁 +2%, 전시 +3%) · 12/31까지" },
     { model:"e-class", text:"E 300 4MATIC(MY27) 현금 10% 할인이 위탁·전시 차량에서 전체 재고로 확대 · 특별할부 연 5.23%" },
     { model:"glc", text:"GLC·GLC 쿠페(MY27) 현금 11% 할인이 위탁·전시 차량에서 전체 재고로 확대" },
     { model:"c-class", text:"C 200(MY26) 벤츠 금융 이용 시 추가 할인 +4% → +5%" },
@@ -285,6 +288,7 @@ window.SITE = {
 
   /* ---------- 4-3. 신차·사전계약 소식 ---------- */
   news: [
+    { tag:"12/5 할인 상향", title:"GLE·GLS 26년식 재고 할인 확대", text:"GLE 450 d 쿠페 19%, GLE 350·AMG GLE 53·AMG GLE 53 쿠페 14%, GLS 450 12%, GLS 580 13%로 현금 할인이 올랐습니다. 8월 이전 입고된 장기 재고 차량은 추가 현금 2~3%가 더해질 수 있어 차량별로 확인해 드립니다.", model:"gle", validFrom:"2026-12-05", validTo:"2026-12-31" },
     { tag:"신형 출시 · 즉시 출고", title:"The new GLE · The new GLS", text:"신형 GLE 450 4MATIC AMG Line과 GLS 450 4MATIC AMG Line은 바로 출고할 수 있습니다. GLE 450 AMG Line은 12월 현금 5% 할인, GLE 쿠페와 GLS 450(기본형)은 사전계약 중입니다.", model:"gle", image:"assets/img/new/gle-hero.jpg", link:"new-gle-gls.html", linkText:"신형 GLE·GLS 보기", validFrom:"2026-11-23" },
     { tag:"12월 계속", title:"GLC 사면 2027년 GLC 전기차 우선 배정", text:"12월 31일까지 GLC·GLC 쿠페(26·27년식) 또는 GLB 250+ electric을 출고하시면, 2027년에 원하시는 시기에 GLC 전기차를 우선 배정받을 수 있습니다. GLC 27년식은 이달 최대 12% 할인입니다.", model:"glc", validFrom:"2026-11-20", validTo:"2026-12-31" },
     { tag:"판매 시작", title:"GLC 전기차 · 구리전시장 실차 입고", text:"The all-new electric GLC(GLC 300 4MATIC electric)가 출고 차량으로 구리전시장에 들어왔습니다. 이제 판매가 시작됐습니다. 실차 사진과 주행거리·충전 정보를 확인해 보세요.", model:"glc-ev", image:"assets/img/news/glc-ev-side.jpg", link:"news-glc-electric.html", linkText:"실차 사진 보기", validFrom:"2026-11-19" },
@@ -316,6 +320,7 @@ window.SITE = {
     { t:"재구매 · Trade-in", d:"기존 벤츠 보유 +1%, 인증중고차로 매각 시 +1%" },
     { t:"타 브랜드 보유", d:"GLC·GLE 구매 시 BMW·아우디·제네시스·볼보·포르쉐·랜드로버·렉서스 보유 +1%" },
     { t:"MOU 제휴사", d:"임직원·회원 +2%, 대표 +5% · 가족 명의 가능" },
+    { t:"장기 재고 추가 할인 (12월)", d:"8월 1일 이전 전시장에 도착한 위탁 차량 +2%, 전시 차량 +3% 현금 추가 할인 · 해당 차량 여부는 상담 시 확인" },
     { t:"골든타임 사은품", d:"계약금~잔금 7일 이내 완료 시 사은품 1개 선택" },
     { t:"벤츠 신한카드", d:"카드 종류별 혜택은 구매 시점 기준으로 상담 시 안내" }
   ],
