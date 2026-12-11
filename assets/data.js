@@ -329,6 +329,22 @@ window.SITE = {
      여기 한 곳만 고치면 홈·출고 이야기 목록·광고 상담 페이지·모델별 후기에 함께 반영됩니다.
      새 후기 추가: 맨 위에 한 덩어리를 복사해 넣고, 상세 글(story-번호.html)과 사진은 별도로 올립니다. */
   reviews: [
+    { model:"s-class", car:"S 450 4MATIC Long Exclusive", color:"블랙 · 브라운 시트", region:"인천", tag:"소개 · 리스 출고",
+      worry:"플래그십 구매, 믿고 맡길 수 있는 담당자 찾기",
+      reason:"Long 바디의 여유로운 뒷좌석, 블랙 외장과 브라운 가죽 실내",
+      process:"출고 고객 소개로 상담 → 리스 조건(선납·기간·약정 거리) 비교 → 견적 만족 후 인천 출고",
+      photo:"assets/img/stories/st-s450l-black-1.jpg", date:"2026-12-11",
+      link:"story-s450l-black-brown.html",
+      title:"S 450 4MATIC Long Exclusive 블랙 · 브라운 시트 | 소개로 오신 인천 고객님, 리스로 출고한 이야기",
+      thumb:"assets/img/stories/st-s450l-black-1.jpg", excerpt:"출고 고객님의 소개로 인연이 닿은 인천 고객님께 리스로 출고해 드린 S 450 4MATIC Long Exclusive입니다. 블랙 외장에 브라운 나파 가죽 실내, 뒷좌석까지 여유로운 롱바디 플래그십입니다.…" },
+    { model:"e-class", car:"E 300 4MATIC AMG Line", color:"블랙 · 브라운 시트", region:"인천", tag:"소개 · 리스 출고",
+      worry:"소개받은 곳에서 리스 조건이 정말 괜찮은지 확인",
+      reason:"블랙 외장 + 브라운 실내, AMG Line 디자인과 4MATIC",
+      process:"출고 고객 소개로 상담 → 리스 조건 비교 → 견적 만족 후 인천 출고",
+      photo:"assets/img/stories/st-e300amg-black-1.jpg", date:"2026-12-11",
+      link:"story-e300amg-black-brown.html",
+      title:"E 300 4MATIC AMG Line 블랙 · 브라운 시트 | 소개로 오신 인천 고객님, 리스로 출고한 이야기",
+      thumb:"assets/img/stories/st-e300amg-black-1.jpg", excerpt:"먼저 출고해 드린 고객님의 소개로 인연이 닿은 인천 고객님께 리스로 출고해 드린 E 300 4MATIC AMG Line입니다. 블랙 외장에 브라운 가죽 실내, 사계절 든든한 4MATIC까지 고르신 조합입니다.…" },
     { model:"e-class", car:"E 200 AMG Line", color:"블랙 · 브라운 시트", region:"서울 은평구", tag:"리스 출고",
       worry:"블랙 외장에 어울리는 실내 색상 고르기",
       reason:"단정한 블랙 외장과 따뜻한 브라운 가죽 실내 조합, AMG Line 디자인",
