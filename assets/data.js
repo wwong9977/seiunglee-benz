@@ -329,6 +329,14 @@ window.SITE = {
      여기 한 곳만 고치면 홈·출고 이야기 목록·광고 상담 페이지·모델별 후기에 함께 반영됩니다.
      새 후기 추가: 맨 위에 한 덩어리를 복사해 넣고, 상세 글(story-번호.html)과 사진은 별도로 올립니다. */
   reviews: [
+    { model:"gle", car:"GLE 350 4MATIC", color:"화이트 · 브라운 시트", region:"남양주 진접", tag:"전시차 · 벤츠파이낸셜 할부",
+      worry:"주행거리가 많아 리스와 할부 중 무엇이 맞을지",
+      reason:"전시차 할인으로 1억 1,800만원 차량을 9,500만원대에, 넉넉한 실내와 4MATIC",
+      process:"전시장 방문·실차 확인 → 전시차 할인 최대 적용 → 벤츠파이낸셜 할부, 선수금 신한카드 결제로 캐시백 → 출고",
+      photo:"assets/img/stories/st-gle350-white-1.jpg", date:"2026-12-18",
+      link:"story-gle350-white-brown.html",
+      title:"GLE 350 4MATIC 화이트 · 브라운 시트 | 남양주 진접 고객님, 전시차 할인 + 벤츠파이낸셜 할부로 출고한 이야기",
+      thumb:"assets/img/stories/st-gle350-white-1.jpg", excerpt:"남양주 진접에서 전시장을 직접 찾아 주신 고객님께 출고해 드린 GLE 350 4MATIC입니다. 전시차 할인을 최대로 적용해 1억 1,800만원 차량을 9,500만원대에 계약하셨고, 주행거리가 많으셔서 리스 대신 벤츠파이낸셜 할부로 진행했습니다.…" },
     { model:"s-class", car:"S 450 4MATIC Long Exclusive", color:"블랙 · 브라운 시트", region:"인천", tag:"소개 · 리스 출고",
       worry:"플래그십 구매, 믿고 맡길 수 있는 담당자 찾기",
       reason:"Long 바디의 여유로운 뒷좌석, 블랙 외장과 브라운 가죽 실내",
