@@ -5,6 +5,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 F = "/usr/share/fonts/opentype/noto/NotoSansCJK-%s.ttc"
 def font(w, s): return ImageFont.truetype(F % w, s, index=1)  # index 1 = KR
 ITEMS = {  # 파일명: (사진, 큰 제목, 작은 설명)
+  "event-jamsil": ("assets/img/event/jamsil-cla-front.jpg", "잠실 롯데몰 전시", "CLA 200 electric AMG Line · 상담 시 머그컵+쿠키"),
   "e-class": ("assets/img/cat-e-pair.jpg", "E-Class", "E 200 · E 300 · E 450 가격과 이달 혜택"),
   "s-class": ("assets/img/gallery/g-s-1.jpg", "S-Class", "S 350 d부터 S 580 Long까지"),
   "glc": ("assets/img/gallery/g-glc-1.jpg", "GLC", "SUV · Coupé 가격과 무이자 할부"),
