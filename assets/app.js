@@ -364,13 +364,13 @@
           ${h.headline && !hr ? `<p class="hs-amt"><b>${esc(h.headline)}</b></p>
           <p class="hs-cond">${esc(h.cond || "")}</p>
           <div class="hs-prices"><div class="fin"><small>차량가</small><strong>${man(p.price)}</strong></div></div>` : `<p class="hs-amt"><b>${man(d)}</b> 할인</p>
-          <p class="hs-cond">${h.cond ? esc(h.cond) + " · " : ""}현금 ${p.base}%${p.mbm ? ` + 금융 이용 시 ${p.mbm}% = ${hr}%` : ""}${loyalty(p) ? ` · 재구매·Trade-in 등은 견적 계산기에서 추가` : ""}</p>
+          <p class="hs-cond">${h.cond ? esc(h.cond) + " · " : ""}현금 ${p.base}%${p.mbm ? ` + 금융 이용 시 ${p.mbm}% = ${hr}%` : ""}</p>
           <div class="hs-prices"><div><small>차량가</small><s>${man(p.price)}</s></div><div class="fin"><small>할인 후</small><strong>${man(p.price - d)}</strong></div></div>`}
           ${p.finance ? `<p class="hs-fin"><small>금융</small> ${esc(p.finance.split("(")[0].replace(/ 또는.*/, "").trim())}</p>` : ""}
-          <p class="hs-note">가격표 ${PRICE_DATE()} 기준 · 탁송·등록비 별도 · 최종 금액은 견적서로 확정</p>
         </div></article>`; }).join("")}</div>
       <div class="hs-ctrl"><div class="hs-dots" role="tablist">${slides.map((_, i) => `<button type="button" role="tab" aria-label="${i + 1}번 혜택" aria-selected="${i === 0}" data-i="${i}"></button>`).join("")}</div>
       <div class="hs-arrows"><button type="button" class="hs-prev" aria-label="이전 혜택">‹</button><button type="button" class="hs-next" aria-label="다음 혜택">›</button></div></div>
+      <p class="hs-note">가격표 ${PRICE_DATE()} 기준 · 재구매·Trade-in 등 추가 할인은 견적 계산기에서 · 탁송·등록비 별도 · 최종 금액은 견적서로 확정</p>
       <div class="hs-ctas"><button class="btn btn-gold" id="hsCta">이 차로 견적 받기 →</button><a class="hs-all" href="promotion.html">${ML()} 혜택 전체 보기 →</a></div>`;
     const tr = $("#hsTrack", el), dots = $$(".hs-dots button", el); let cur = 0;
     const go = (i) => { cur = (i + slides.length) % slides.length; tr.scrollTo({ left: tr.clientWidth * cur, behavior: "smooth" }); };
@@ -573,7 +573,7 @@
       <div class="ev-body"><span class="news-tag">${esc(v.tag)}</span><h2 id="${v.id}-h">${esc(v.name)}</h2><p class="ev-lead">${esc(v.lead)}</p>
         <div class="ev-trims">${v.trims.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         <dl class="ev-specs">${v.specs.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${esc(val)}</dd></div>`).join("")}</dl>
-        ${v.offer && inRange(v.offerValidFrom || S.promoMeta.validFrom, v.offerValidTo || S.promoMeta.validTo) ? `<p class="ev-offer">🎁 ${esc(v.offer)}</p>` : ""}
+        ${v.offer && inRange(v.offerValidFrom || S.promoMeta.validFrom, v.offerValidTo || S.promoMeta.validTo) ? `<p class="ev-offer">${esc(v.offer)}</p>` : ""}
         <div class="ev-acts"><button class="btn btn-gold" data-pre="${v.id}">${esc(v.cta || "사전계약 상담 신청")}</button>${v.link ? `<a class="btn btn-line" href="${esc(v.link)}">${esc(v.linkText || "자세히 보기")}</a>` : ""}<a class="btn btn-line" href="#" data-action="kakao" data-loc="ev_${v.id}">카카오로 문의</a></div>
       </div></section>`).join("");
     $$("[data-pre]", el).forEach((b) => b.addEventListener("click", () => {

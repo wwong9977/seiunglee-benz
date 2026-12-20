@@ -145,7 +145,7 @@ def spec_html(mid, name):
     th = "".join(f"<th>{E(h)}</th>" for h in heads)
     tr = "".join("<tr><th scope=row>" + E(r[0]) + "</th>" + "".join(f'<td data-l="{E(h)}">{E(v)}</td>' for h, v in zip(heads, r[1:])) + "</tr>" for r in rows)
     return f'''<section class="sec" aria-labelledby="spec-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">Specifications</span><h2 id="spec-h">{E(name)} 주요 제원</h2><p>{E(src)} 인증 제원 기준입니다. 판매 차량의 사양과 다를 수 있습니다.</p></div>
+  <div class="sec-h"><h2 id="spec-h">{E(name)} 주요 제원</h2><p>{E(src)} 인증 제원 기준입니다. 판매 차량의 사양과 다를 수 있습니다.</p></div>
   <div class="spec-wrap"><table class="spec-t"><thead><tr><th>트림</th>{th}</tr></thead><tbody>{tr}</tbody></table></div>
   <p class="note" style="color:var(--mut)">※ 연비·전비는 표준모드 기준이며 도로 상태, 운전 방법, 적재, 기온 등에 따라 실제와 다를 수 있습니다.</p>
 </div></section>'''
@@ -158,7 +158,7 @@ def gal_html(mid, name):
         cnt[k] = cnt.get(k, 0) + 1
         figs.append(f'<figure class="gal"><img src="assets/img/gallery/g-{k}-{cnt[k]}.jpg" alt="메르세데스-벤츠 {E(name)} 카탈로그 이미지 {len(figs)+1}" loading="lazy" decoding="async"></figure>')
     return f'''<section class="sec char" aria-labelledby="gal-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">Gallery</span><h2 id="gal-h">{E(name)} 디자인 · 실내</h2><p>메르세데스-벤츠 카탈로그 이미지입니다. 판매 차량의 색상·사양과 다를 수 있습니다.</p></div>
+  <div class="sec-h"><h2 id="gal-h">{E(name)} 디자인 · 실내</h2><p>메르세데스-벤츠 카탈로그 이미지입니다. 판매 차량의 색상·사양과 다를 수 있습니다.</p></div>
   <div class="m-gal">{"".join(figs)}</div>
 </div></section>'''
 
@@ -210,14 +210,14 @@ def page(mid, c):
     guide = "".join(f'<div class="xbox"><h4>{E(t)}</h4><p>{E(d)}</p></div>' for t, d in c["guide"])
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in c["faq"])
     rv = f'''<section class="sec char" aria-labelledby="mr-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">Delivery Stories</span><h2 id="mr-h">{E(m["name"])} 출고 이야기</h2></div>
-  <div class="grid c3" id="reviews"></div>{'<p class="swipe-hint">← 옆으로 밀어서 더 보기</p>' if len(stories) > 1 else ''}
+  <div class="sec-h"><h2 id="mr-h">{E(m["name"])} 출고 이야기</h2></div>
+  <div class="grid c3" id="reviews"></div>
 </div></section>''' if stories else ""
     main = f'''<main id="main">
 <div class="wrap crumb"><a href="index.html">홈</a> › 모델 › {E(m["name"])}</div>
 <section class="hero" style="padding-top:24px"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow">Mercedes-Benz {E(m["name"])}</span>
+    
     <h1>{c["h1"]}</h1>
     <p class="lead">{E(c["lead"])}</p>
     <div class="ctas" style="margin-top:24px"><button class="btn btn-gold" data-consult="{mid}" data-loc="model_hero">{E(m["name"])} 견적 받기</button><a class="btn btn-line" href="#m-promo"><span data-promo-m>{E(month[-3:].strip())}</span> {E(m["name"])} 혜택</a></div>
@@ -226,7 +226,7 @@ def page(mid, c):
 </div></section>
 
 <section class="sec" style="padding-top:20px" aria-labelledby="trim-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">Trims & Price</span><h2 id="trim-h">{E(c["short"])} 트림별 가격</h2></div>
+  <div class="sec-h"><h2 id="trim-h">{E(c["short"])} 트림별 가격</h2></div>
   <div class="trim-list">
 {trims_html(mid)}
   </div>
@@ -234,24 +234,24 @@ def page(mid, c):
 
 {gal_html(mid, m["name"])}
 <section class="sec" aria-labelledby="cmp-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">How to choose</span><h2 id="cmp-h">이렇게 고르면 쉽습니다</h2></div>
+  <div class="sec-h"><h2 id="cmp-h">이렇게 고르면 쉽습니다</h2></div>
   <div class="cmp">{guide}</div>
 </div></section>
 
 {spec_html(mid, m["name"])}
 <section class="sec light" id="m-promo" aria-labelledby="mp-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">{E(m["name"])} Offers</span><h2 id="mp-h"><span data-promo-m>{E(month[-3:].strip())}</span> {E(m["name"])} 혜택</h2><p>할인은 현금 + 금융 이용 시 추가분이며, MOU 제휴사 임직원이라면 <a href="index.html#mou" style="text-decoration:underline">추가 할인(+2%)</a>도 확인해 보세요.</p></div>
+  <div class="sec-h"><h2 id="mp-h"><span data-promo-m>{E(month[-3:].strip())}</span> {E(m["name"])} 혜택</h2><p>할인은 현금 + 금융 이용 시 추가분이며, MOU 제휴사 임직원이라면 <a href="index.html#mou" style="text-decoration:underline">추가 할인(+2%)</a>도 확인해 보세요.</p></div>
   <div id="better" class="basis" style="display:block;background:#fbf8f1;border-color:#eadfc6"></div>
   <div id="promos"></div>
 </div></section>
 
 <section class="sec char" id="quote-sec" aria-labelledby="q-h"><div class="wrap">
-  <div class="sec-h"><span class="eyebrow">Quote</span><h2 id="q-h">내 조건으로 견적 계산</h2><p>트림을 고르고 해당되는 혜택만 체크하면 예상 차량 구매가가 바로 나옵니다.</p></div>
+  <div class="sec-h"><h2 id="q-h">내 조건으로 견적 계산</h2><p>트림을 고르고 해당되는 혜택만 체크하면 예상 차량 구매가가 바로 나옵니다.</p></div>
   <div id="quote"></div>
 </div></section>
 {rv}
 <section class="sec" aria-labelledby="faq-h"><div class="wrap" style="max-width:820px">
-  <div class="sec-h"><span class="eyebrow">FAQ</span><h2 id="faq-h">{E(m["name"])} 자주 묻는 질문</h2></div>
+  <div class="sec-h"><h2 id="faq-h">{E(m["name"])} 자주 묻는 질문</h2></div>
   <div class="faq">{faq}</div>
   <div class="other-models"><b>다른 차종 보기</b><div>{others_html}</div></div>
 </div></section>
