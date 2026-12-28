@@ -329,14 +329,14 @@ window.SITE = {
      여기 한 곳만 고치면 홈·출고 이야기 목록·광고 상담 페이지·모델별 후기에 함께 반영됩니다.
      새 후기 추가: 맨 위에 한 덩어리를 복사해 넣고, 상세 글(story-번호.html)과 사진은 별도로 올립니다. */
   reviews: [
-    { model:"s-class", car:"S 450 4MATIC (신형)", color:"블랙 · 브라운 시트", region:"구리전시장 출고", tag:"신형 S-Class 출고",
-      worry:"새로 바뀐 S-Class, 어떤 색 조합이 오래 만족스러울지",
-      reason:"삼각별 그릴과 헤드램프가 들어간 신형 디자인, 블랙 외장과 브라운 실내",
-      process:"구리전시장 출고 존에서 인도 → 눈길 대비 4MATIC·주행 보조 기능 안내 → 전시장 앞 배웅",
+    { model:"s-class", car:"S 450 4MATIC (신형)", color:"블랙 · 브라운 시트", region:"서비스센터 방문 고객", tag:"재구매 · 법인 리스",
+      worry:"아버님이 타시던 E-Class 교체와 기존 차 처리",
+      reason:"신형 S-Class의 삼각별 디자인, 블랙 외장과 브라운 실내",
+      process:"서비스센터 방문 중 상담 → 법인 명의라 할부·리스 비교 후 리스 결정 → E-Class 중고차 처리 지원 → 출고",
       photo:"assets/img/stories/st-s450-black-1.jpg", date:"2026-12-28",
       link:"story-s450-black-brown.html",
-      title:"The New S-Class S 450 4MATIC 블랙 · 브라운 시트 | 눈 온 날, 구리전시장에서 배웅해 드린 출고 이야기",
-      thumb:"assets/img/stories/st-s450-black-1.jpg", excerpt:"밤새 내린 눈이 채 녹지 않은 아침, 구리전시장에서 새로 바뀐 S-Class S 450 4MATIC을 출고해 드렸습니다. 블랙 외장에 브라운 시트, 그릴과 헤드램프에 삼각별이 들어간 신형입니다.…" },
+      title:"The New S-Class S 450 4MATIC 블랙 · 브라운 시트 | E-Class에서 S-Class로, 법인 리스 재구매 출고 이야기",
+      thumb:"assets/img/stories/st-s450-black-1.jpg", excerpt:"서비스센터에서 인연이 닿은 고객님께서 아버님이 타시던 E-Class를 신형 S-Class S 450 4MATIC으로 바꾸셨습니다. 법인 명의라 리스로 진행했고, 타시던 E-Class 중고차 처리까지 함께 도와드린 재구매 출고입니다.…" },
     { model:"gle", car:"GLE 350 4MATIC", color:"화이트 · 브라운 시트", region:"남양주 진접", tag:"전시차 · 벤츠파이낸셜 할부",
       worry:"주행거리가 많아 리스와 할부 중 무엇이 맞을지",
       reason:"전시차 할인으로 1억 1,800만원 차량을 9,500만원대에, 넉넉한 실내와 4MATIC",
