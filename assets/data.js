@@ -329,14 +329,14 @@ window.SITE = {
      여기 한 곳만 고치면 홈·출고 이야기 목록·광고 상담 페이지·모델별 후기에 함께 반영됩니다.
      새 후기 추가: 맨 위에 한 덩어리를 복사해 넣고, 상세 글(story-번호.html)과 사진은 별도로 올립니다. */
   reviews: [
-    { model:"s-class", car:"S 450 4MATIC (신형)", color:"블랙 · 브라운 시트", region:"서비스센터 방문 고객", tag:"재구매 · 법인 리스",
-      worry:"아버님이 타시던 E-Class 교체와 기존 차 처리",
-      reason:"신형 S-Class의 삼각별 디자인, 블랙 외장과 브라운 실내",
-      process:"서비스센터 방문 중 상담 → 법인 명의라 할부·리스 비교 후 리스 결정 → E-Class 중고차 처리 지원 → 출고",
-      photo:"assets/img/stories/st-s450-black-1.jpg", date:"2026-12-28",
-      link:"story-s450-black-brown.html",
-      title:"The New S-Class S 450 4MATIC 블랙 · 브라운 시트 | E-Class에서 S-Class로, 법인 리스 재구매 출고 이야기",
-      thumb:"assets/img/stories/st-s450-black-1.jpg", excerpt:"서비스센터에서 인연이 닿은 고객님께서 아버님이 타시던 E-Class를 신형 S-Class S 450 4MATIC으로 바꾸셨습니다. 법인 명의라 리스로 진행했고, 타시던 E-Class 중고차 처리까지 함께 도와드린 재구매 출고입니다.…" },
+    { model:"e-class", car:"E 200 Exclusive", color:"화이트 · 베이지 시트", region:"구리전시장 출고", tag:"법인리스 · 재구매",
+      worry:"화이트·베이지 조합을 구할 수 있을지, 할부와 리스 중 무엇이 맞을지",
+      reason:"원하던 화이트·베이지 조합을 2일 만에 확보, 세금까지 고려해 법인 리스가 합리적",
+      process:"서비스센터 방문 계기로 상담 → 기존 차량 정리 → 최대 할인·재구매 조건 → 할부·리스 비교 후 법인 리스 → 출고",
+      photo:"assets/img/stories/st-e200ex-white-beige-1.jpg", date:"2026-12-30",
+      link:"story-e200ex-white-beige.html",
+      title:"E 200 Exclusive 화이트·베이지 | 원하던 조합을 2일 만에, 법인 리스 재구매 출고 이야기",
+      thumb:"assets/img/stories/st-e200ex-white-beige-1.jpg", excerpt:"서비스센터 방문을 계기로 기존 차량을 정리하고 E 200 Exclusive를 재구매하신 법인 고객님. 구하기 어려울까 걱정하셨던 화이트·베이지 조합을 2일 안에 잡아드렸습니다.…" },
     { model:"gle", car:"GLE 350 4MATIC", color:"화이트 · 브라운 시트", region:"남양주 진접", tag:"전시차 · 벤츠파이낸셜 할부",
       worry:"주행거리가 많아 리스와 할부 중 무엇이 맞을지",
       reason:"전시차 할인으로 1억 1,800만원 차량을 9,500만원대에, 넉넉한 실내와 4MATIC",
