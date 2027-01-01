@@ -20,6 +20,8 @@
   const sm = (src) => (/^assets\/img\/(?!sm\/).+\.jpg$/.test(src || "") ? src.replace("assets/img/", "assets/img/sm/") : src); // 카드·목록용 작은 사진 (tools/bump_versions.py가 생성)
   const dot = (d) => String(d || "").replace(/-/g, ".");
   const PRICE_DATE = () => dot(S.priceBasis.date || "");
+  /* 혜택 기간이 지났을 때 빈 화면·지난달 조건 대신 보여주는 상담 연결 안내 */
+  const consultFallback = (msg) => `<div class="empty"><p>${esc(msg)}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px"><a class="btn btn-gold btn-sm" href="#consult">상담 신청하기</a><a class="btn btn-line btn-sm" href="#" data-action="kakao" data-loc="promo_fallback">카카오 상담</a><a class="btn btn-line btn-sm" href="#" data-action="call" data-loc="promo_fallback">전화 상담</a></div></div>`;
   const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
 
   /* ---------- 측정(이벤트) ---------- */
@@ -165,7 +167,7 @@
     const all = S.promotions.filter(active), first = only || S.models[0].id;
     const tabModels = S.models.filter((m) => all.some((p) => p.model === m.id));
     const basis = `<div class="basis"><span><b>${esc(S.promoMeta.month)} 혜택</b></span><span>적용 기간 ${S.promoMeta.validFrom.replace(/-/g, ".")} ~ ${S.promoMeta.validTo.replace(/-/g, ".")}</span><span>할인 기준: ${esc(S.promoMeta.source)}</span><span>${esc(S.priceBasis.label)}</span></div>`;
-    if (!all.length) { el.innerHTML = basis + `<div class="empty">이번 달 혜택을 정리하고 있습니다. 현재 조건은 상담으로 바로 안내해 드립니다.</div>`; return; }
+    if (!all.length) { el.innerHTML = consultFallback("이번 달 혜택을 정리하고 있습니다. 현재 조건은 상담으로 바로 안내해 드립니다."); return; }
     const tabs = only ? "" : `<div class="tabs" role="tablist">${tabModels.map((m, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-tab="${m.id}">${esc(m.name)}</button>`).join("")}</div>`;
     el.innerHTML = basis + tabs + `<div id="promoGrid">${promoGroup(all.filter((p) => p.model === first))}</div><p class="note">※ ${esc(S.promoMeta.common)}</p>` +
       (S.goldenTime && inRange(S.goldenTime.validFrom, S.goldenTime.validTo) ? `<p class="note">※ ${ML()} 사은품: ${esc(S.goldenTime.text)}</p>` : "");
@@ -390,7 +392,7 @@
   }
   function renderCore(el) {
     if (!el) return;
-    el.innerHTML = S.models.filter((m) => m.main).map((m) => {
+    const cards = S.models.filter((m) => m.main).map((m) => {
       const p = bestOf(m.id); if (!p) return "";
       const hr = headRate(p), fin = p.price - discOf(p.price, hr);
       if (!hr) return `<article class="core"><div class="core-img"><img src="${esc(sm(m.coreImage || m.image))}" alt="${esc(m.name)} 이미지" loading="lazy"></div>
@@ -406,6 +408,18 @@
         <p class="core-sub">차량가 ${man(p.price)} · 현금 ${p.base}%${p.mbm ? ` + 금융 ${p.mbm}%` : ""}</p>
         <button class="core-go" data-quote="${esc(p.model)}|${esc(p.trim)}|${esc(p.my)}">견적 계산하기 →</button></div></article>`;
     }).join("");
+    if (!cards.trim()) {
+      el.innerHTML = consultFallback("이번 달 혜택 자료를 정리하고 있습니다. 관심 모델을 알려주시면 현재 조건으로 바로 안내해 드립니다.");
+      const sec = el.closest("section");
+      if (sec) {
+        const h = sec.querySelector(".sec-h h2"), d = sec.querySelector(".sec-h p"), all = sec.querySelector(".hs-all");
+        if (h) h.textContent = "이달 조건, 상담으로 확인하세요";
+        if (d) d.textContent = "새 혜택 자료를 정리하고 있습니다. 현재 조건은 상담으로 바로 안내해 드립니다.";
+        if (all && all.parentElement) all.parentElement.style.display = "none";
+      }
+      return;
+    }
+    el.innerHTML = cards;
   }
 
   /* ---------- 견적 계산기 ---------- */
@@ -413,6 +427,17 @@
   function renderQuote(el) {
     if (!el) return;
     const list = S.promotions.filter((p) => active(p) && p.price);
+    if (!list.length) {
+      el.innerHTML = consultFallback("이번 달 혜택 자료를 정리하고 있어 견적 계산기를 잠시 상담 연결로 바꿨습니다. 관심 모델과 구매 방식을 알려주시면 현재 조건으로 견적을 안내해 드립니다.");
+      const sec = el.closest("section");
+      if (sec) {
+        const h = sec.querySelector(".sec-h h2"), d = sec.querySelector(".sec-h p");
+        if (h) h.textContent = "상담으로 견적 받기";
+        if (d) d.textContent = "이달 혜택 자료를 정리하고 있습니다. 현재 조건은 상담으로 바로 안내해 드립니다.";
+      }
+      el._pick = (model) => openConsult(model, "quote_fallback");
+      return;
+    }
     el.innerHTML = `<div class="qz">
       <div class="qz-in">
         <div class="fld"><label for="q-model">모델</label><select id="q-model">${S.models.filter((m) => list.some((p) => p.model === m.id)).map((m) => `<option value="${m.id}">${esc(m.name)}</option>`).join("")}</select></div>
@@ -491,6 +516,7 @@
     const only = document.body.dataset.model; mSel.value = only || S.models[0].id; fillTrims(mSel.value);
   }
   function openQuote(model, trim, my, loc) {
+    if (!S.promotions.some((p) => active(p) && p.price)) { openConsult(model, loc || "quote_fallback"); return; }
     track("quote_open", { model, location: loc || "" });
     const el = $("#quote");
     if (!el) { location.href = "index.html#quote"; return; }
@@ -512,6 +538,7 @@
   }
   function renderChecks(el) {
     if (!el || !S.checks) return;
+    if (!promoOn()) { el.innerHTML = consultFallback("이달 혜택 자료를 정리하고 있습니다. 적용 가능한 조건은 상담 시 확인해 드립니다."); return; }
     el.innerHTML = S.checks.map((c, i) => `<div class="chk"><span>${String(i + 1).padStart(2, "0")}</span><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>`).join("");
   }
 
@@ -589,6 +616,28 @@
   function applyMonth() {
     $$("[data-promo-m]").forEach((e) => (e.textContent = ML()));
     $$("[data-promo-compare]").forEach((e) => (e.textContent = S.promoMeta.compareLabel || "지난달"));
+    if (promoOn()) return;
+    /* 혜택 기간이 지난 동안: 지난 조건 문구·죽은 링크를 상담 연결로 임시 전환 (새 자료가 들어오면 자동 복귀) */
+    $$('a[href$="#zero-sec"]').forEach((a) => (a.style.display = "none")); // 무이자 목록이 내려간 동안 메뉴 숨김
+    $$('a[href$="#quote"]').forEach((a) => {
+      if (/견적/.test(a.textContent)) a.textContent = /하기/.test(a.textContent) ? "상담 신청하기" : "상담 신청";
+      a.href = $("#consult") ? "#consult" : "consult.html";
+    });
+    $$("[data-quote]").forEach((b) => { if (/견적/.test(b.textContent)) b.textContent = "상담 신청"; });
+    $$(".tr-after").forEach((e) => { if (!/가격 확정/.test(e.textContent)) e.style.display = "none"; }); // 지난달 할인 적용가 숨김
+    $$(".tr-zero").forEach((e) => { if (/무이자/.test(e.textContent)) e.style.display = "none"; });
+    $$(".note").forEach((e) => {
+      if (/12월 조건 기준/.test(e.textContent))
+        e.textContent = e.textContent.replace(/\s*·\s*2026년 12월 조건 기준\s*·\s*할인 후 금액은 현금\+벤츠 금융 이용 시 예상치이며/, " · 이달 조건은 상담 시 확인해 드립니다 ·");
+    });
+    const lpH = $("#lp-h");
+    if (lpH) lpH.innerHTML = "벤츠 이달 조건,<br>상담으로 바로 확인해 드립니다";
+    const promoH = $("#promo-h");
+    if (promoH) {
+      promoH.textContent = "이달 혜택, 상담으로 확인하세요";
+      const d = promoH.parentElement && promoH.parentElement.querySelector("p");
+      if (d) d.textContent = "새 혜택 자료를 정리하고 있습니다. 관심 모델을 알려주시면 현재 조건으로 바로 안내해 드립니다.";
+    }
   }
 
   /* ---------- 출고 이야기 목록 (data.js reviews 한 곳에서 관리) ---------- */
@@ -647,7 +696,9 @@
   }
   function renderLpOffers(el, id) {
     if (!el) return;
-    const head = `<div class="basis"><span><b>${esc(S.promoMeta.month)} 혜택</b> · 적용 기간 ${dot(S.promoMeta.validFrom)} ~ ${dot(S.promoMeta.validTo)}</span><span>자료 기준일 ${dot(S.promoMeta.basisDate)} · 가격표 ${PRICE_DATE()} 기준</span></div>`;
+    const head = S.promotions.some(active)
+      ? `<div class="basis"><span><b>${esc(S.promoMeta.month)} 혜택</b> · 적용 기간 ${dot(S.promoMeta.validFrom)} ~ ${dot(S.promoMeta.validTo)}</span><span>자료 기준일 ${dot(S.promoMeta.basisDate)} · 가격표 ${PRICE_DATE()} 기준</span></div>`
+      : `<div class="basis"><span><b>이달 혜택을 정리하고 있습니다</b></span><span>현재 조건은 상담으로 바로 안내해 드립니다</span></div>`;
     if (!id) {
       /* 모델을 고르기 전: 4개 모델의 이달 대표 조건 요약 → 누르면 해당 모델 선택 */
       const rows = lpModels().map((m) => {
@@ -658,12 +709,12 @@
         const right = hr && p.price ? `${hr}%<em>${man(p.price - discOf(p.price, hr))}</em>` : loyalty(p) ? `재구매·Trade-in 최대 ${loyalty(p)}%<em>${p.price ? man(p.price) + "부터" : "가격 상담"}</em>` : `조건 상담<em>${p.price ? man(p.price) + "부터" : ""}</em>`;
         return `<li><button type="button" data-lp-pick="${m.id}"><b>${esc(m.name)}</b><small>${esc(p.trim)} · ${esc(myLabel(p))}${hr ? ` · 현금 ${p.base}%${p.mbm ? `+금융 ${p.mbm}%` : ""}` : ""}</small><strong>${right}</strong></button></li>`;
       }).join("");
-      el.innerHTML = head + (rows ? `<ul class="lp-sum">${rows}</ul><p class="note" style="color:var(--mut);margin-top:10px">모델을 누르면 트림별 혜택과 적용 조건을 자세히 보여드립니다. 할인 후 금액은 현금+금융 할인 기준(탁송·등록비 별도).</p>` : `<p class="lp-empty">이번 달 혜택을 정리하고 있습니다. 상담으로 현재 조건을 바로 안내해 드립니다.</p>`);
+      el.innerHTML = head + (rows ? `<ul class="lp-sum">${rows}</ul><p class="note" style="color:var(--mut);margin-top:10px">모델을 누르면 트림별 혜택과 적용 조건을 자세히 보여드립니다. 할인 후 금액은 현금+금융 할인 기준(탁송·등록비 별도).</p>` : consultFallback("이번 달 혜택을 정리하고 있습니다. 상담으로 현재 조건을 바로 안내해 드립니다."));
       $$("[data-lp-pick]", el).forEach((b) => b.addEventListener("click", () => { const c = $(`[data-lp-model="${b.dataset.lpPick}"]`); if (c) c.click(); }));
       return;
     }
     const all = S.promotions.filter((p) => p.model === id && active(p));
-    if (!all.length) { el.innerHTML = head + `<p class="lp-empty">${esc(modelName(id))}의 이번 달 조건을 정리하고 있습니다. 상담으로 현재 조건을 바로 안내해 드립니다.</p>`; return; }
+    if (!all.length) { el.innerHTML = head + consultFallback(`${modelName(id)}의 이번 달 조건을 정리하고 있습니다. 상담으로 현재 조건을 바로 안내해 드립니다.`); return; }
     /* 할인 큰 순 → 같은 할인이면 27년식 먼저 → 가격 미정은 맨 뒤 */
     const score = (p) => (p.price ? 0 : 1e4) - headRate(p) * 10 + (p.stock ? 1 : 0);
     const sorted = [...all].sort((a, b) => score(a) - score(b) || (a.price || 0) - (b.price || 0));
