@@ -219,6 +219,32 @@ window.SITE = {
       finance:"24·36·48개월 무이자 할부 · 특별할부 연 3.57% · 특별 리스", better:["48개월 무이자 확대","할부 금리 3.57%"] },
   ],
 
+  /* ---------- 1월 MBF 금융 변동사항 (2027.01.01~01.31) ----------
+     출처: 2027년 1월 MBF 변동사항 안내. 현금 할인율은 자료에 없어 12월 할인율을 연장하지 않음. */
+  januaryFinance: {
+    validFrom: "2027-01-01", validTo: "2027-01-31",
+    title: "2027년 1월 금융 프로모션",
+    period: "2027.01.01 ~ 2027.01.31",
+    cards: [
+      { h: "The New S-Class 재구매 특별 저금리 (K2K)", lines: [
+        "기존 보유 차량 E-Class 이상 고객이 신규 MY27 S-Class(F/L, Maybach 포함)로 재구매 시 적용",
+        "특별할부 연 5.40% · 저금리 안심보장할부(MB-Sure) 연 5.82% · 24개월 무이자 할부 · 특별 리스",
+        "저금리 운용리스·보증금형 운용리스·장기렌트도 가능",
+        "운용리스·장기렌트 실행 시 고객 여행상품권 100만원 증정 (K2K 또는 MBM 리텐션)"
+      ]},
+      { h: "SUV & S-Class 운용리스 · 장기렌트", lines: [
+        "대상: 전 연식 SUV(GLC·GLE·GLS·G-Class) 및 S-Class (AMG·Maybach 포함)",
+        "1월 한 달 운용리스·장기렌트 프로그램 운영 중 — 차종별 조건은 상담 시 확인해 드립니다"
+      ]},
+      { h: "무이자 할부 대상 차종", lines: [
+        "24~48개월 무이자 (MY26): Mercedes-AMG GLE 53 4MATIC+(Coupé 포함) · Mercedes-AMG GLS 63 4MATIC+ · Mercedes-AMG GLB 35 4MATIC · Mercedes-AMG S 63 E PERFORMANCE",
+        "24·36개월 무이자 (MY26·MY27): Mercedes-AMG G 63",
+        "24개월 무이자: E 300 AMG Line·Exclusive(MY26·MY27) · S 450 SWB(MY26) · K2K S-Class(MY27, Maybach 포함) · GLC 300 AMG Line(MY26, Coupé 포함) · GLE 350 4MATIC(MY26) · GLE 450 4MATIC Coupé·GLE 450 d Coupé(MY26) · GLS 450·GLS 580 · Maybach GLS 600"
+      ]}
+    ],
+    note: "금융 상품은 심사 결과와 재고·계약 조건에 따라 이용이 제한될 수 있으며, 선수금 등 세부 조건은 상담 시 확인해 드립니다. 1월 현금 할인 조건은 차종별로 상담 시 안내해 드립니다."
+  },
+
   /* ---------- 4-1. MOU · 제휴(Affinity) 혜택 ----------
      출처: MBK Fleet Corporate & Affinity Sales Program 업데이트 (MBFU_2607_1, 2026.07.01 시행)
      ※ 제휴 기업 목록(2025.11.27판)은 계약기간이 2026.04.12로 끝나 있어 화면에 회사명을 싣지 않고, 회사명을 받아 직접 확인 */
@@ -288,6 +314,8 @@ window.SITE = {
 
   /* ---------- 4-3. 신차·사전계약 소식 ---------- */
   news: [
+    { tag:"1월 금융", title:"The New S-Class 재구매 특별 저금리 (K2K)", text:"기존 E-Class 이상 보유 고객이 MY27 S-Class로 재구매하시면 특별할부 연 5.40%, 안심보장할부 연 5.82%, 24개월 무이자, 특별 리스 중 선택할 수 있습니다. 운용리스·장기렌트 실행 시 여행상품권 100만원을 드립니다. 1월 31일까지.", model:"s-class", validFrom:"2027-01-01", validTo:"2027-01-31" },
+    { tag:"1월 무이자", title:"1월 무이자 할부 대상 차종", text:"AMG GLE 53·GLS 63·GLB 35·S 63 E PERFORMANCE는 24~48개월, AMG G 63은 24·36개월, E 300·GLC 300 AMG Line·GLE 350·GLS 450/580 등은 24개월 무이자 대상입니다. 연식·트림별 적용 여부는 상담 시 확인해 드립니다.", model:"other", link:"promotion.html#jan-mbf", linkText:"1월 금융 조건 보기", validFrom:"2027-01-01", validTo:"2027-01-31" },
     { tag:"12/5 할인 상향", title:"GLE·GLS 26년식 재고 할인 확대", text:"GLE 450 d 쿠페 19%, GLE 350·AMG GLE 53·AMG GLE 53 쿠페 14%, GLS 450 12%, GLS 580 13%로 현금 할인이 올랐습니다. 8월 이전 입고된 장기 재고 차량은 추가 현금 2~3%가 더해질 수 있어 차량별로 확인해 드립니다.", model:"gle", validFrom:"2026-12-05", validTo:"2026-12-31" },
     { tag:"신형 출시 · 즉시 출고", title:"The new GLE · The new GLS", text:"신형 GLE 450 4MATIC AMG Line과 GLS 450 4MATIC AMG Line의 출고 상황과 이달 조건은 상담 시 확인해 드립니다. GLE 쿠페와 GLS 450(기본형)은 사전계약 중입니다.", model:"gle", image:"assets/img/new/gle-hero.jpg", link:"new-gle-gls.html", linkText:"신형 GLE·GLS 보기", validFrom:"2026-11-23" },
     { tag:"12월 계속", title:"GLC 사면 2027년 GLC 전기차 우선 배정", text:"12월 31일까지 GLC·GLC 쿠페(26·27년식) 또는 GLB 250+ electric을 출고하시면, 2027년에 원하시는 시기에 GLC 전기차를 우선 배정받을 수 있습니다. GLC 27년식은 이달 최대 12% 할인입니다.", model:"glc", validFrom:"2026-11-20", validTo:"2026-12-31" },

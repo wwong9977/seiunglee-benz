@@ -536,6 +536,14 @@
     const R = S.report;
     el.innerHTML = `<ol class="rp">${R.points.map((x, i) => `<li><span class="rp-n">${String(i + 1).padStart(2, "0")}</span><div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div></li>`).join("")}</ol>`;
   }
+  function renderJanuaryFinance(el) {
+    if (!el || !S.januaryFinance) return;
+    const J = S.januaryFinance;
+    if (!inRange(J.validFrom, J.validTo)) { const sec = el.closest("section"); if (sec) sec.remove(); return; }
+    el.innerHTML = `<div class="basis"><span><b>${esc(J.title)}</b></span><span>적용 기간 ${esc(J.period)}</span></div>` +
+      `<div class="chks">${J.cards.map((c, i) => `<div class="chk"><span>${String(i + 1).padStart(2, "0")}</span><h3>${esc(c.h)}</h3>${c.lines.map((l) => `<p>${esc(l)}</p>`).join("")}</div>`).join("")}</div>` +
+      `<p class="note">※ ${esc(J.note)}</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-gold btn-sm" href="#consult">1월 조건 상담 신청</a><a class="btn btn-line btn-sm" href="#" data-action="call" data-loc="jan_mbf">전화 상담</a></div>`;
+  }
   function renderChecks(el) {
     if (!el || !S.checks) return;
     if (!promoOn()) { el.innerHTML = consultFallback("이달 혜택 자료를 정리하고 있습니다. 적용 가능한 조건은 상담 시 확인해 드립니다."); return; }
@@ -634,9 +642,9 @@
     if (lpH) lpH.innerHTML = "벤츠 이달 조건,<br>상담으로 바로 확인해 드립니다";
     const promoH = $("#promo-h");
     if (promoH) {
-      promoH.textContent = "이달 혜택, 상담으로 확인하세요";
+      promoH.textContent = (S.januaryFinance && inRange(S.januaryFinance.validFrom, S.januaryFinance.validTo)) ? "2027년 1월 금융 프로모션" : "이달 혜택, 상담으로 확인하세요";
       const d = promoH.parentElement && promoH.parentElement.querySelector("p");
-      if (d) d.textContent = "새 혜택 자료를 정리하고 있습니다. 관심 모델을 알려주시면 현재 조건으로 바로 안내해 드립니다.";
+      if (d) d.textContent = (S.januaryFinance && inRange(S.januaryFinance.validFrom, S.januaryFinance.validTo)) ? "1월 MBF 금융 변동사항입니다. 현금 할인 조건은 차종별로 상담 시 안내해 드립니다." : "새 혜택 자료를 정리하고 있습니다. 관심 모델을 알려주시면 현재 조건으로 바로 안내해 드립니다.";
     }
   }
 
@@ -760,6 +768,7 @@
     renderEvTeaser($("#evTeaser"));
     renderEv($("#evList"));
     renderNews($("#news"));
+    renderJanuaryFinance($("#janFinance"));
     renderReport($("#report"));
     renderChecks($("#checks"));
     renderPromos($("#promos"), only);
